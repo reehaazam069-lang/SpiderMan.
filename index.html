@@ -15,7 +15,7 @@
 
 body {
     min-height: 100vh;
-    background: radial-gradient(ellipse at 50% 45%, #24344f 0%, #101827 55%, #050912 100%);
+    background: radial-gradient(ellipse at 50% 45%, #24344f, #101827 55%, #050912);
     font-family: Arial, sans-serif;
     color: white;
     overflow-x: hidden;
@@ -29,8 +29,7 @@ body {
       radial-gradient(2px 2px at 20% 30%, white, transparent),
       radial-gradient(2px 2px at 70% 20%, #ff394d, transparent),
       radial-gradient(2px 2px at 80% 75%, white, transparent),
-      radial-gradient(2px 2px at 30% 80%, #6baaff, transparent),
-      radial-gradient(2px 2px at 50% 50%, white, transparent);
+      radial-gradient(2px 2px at 30% 80%, #6baaff, transparent);
     background-size: 250px 250px;
     opacity: .45;
 }
@@ -111,7 +110,7 @@ svg {
 button {
     border: none;
     border-radius: 50px;
-    padding: 14px 27px;
+    padding: 15px 30px;
     font-size: 14px;
     font-weight: bold;
     letter-spacing: 1px;
@@ -140,7 +139,7 @@ button:hover {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 14px;
     margin-top: 25px;
 }
 
@@ -182,7 +181,7 @@ button:hover {
 @media(max-width:500px) {
     .container { padding: 25px 12px; }
     .art-card { padding: 8px; }
-    button { padding: 13px 19px; }
+    button { padding: 13px 20px; }
 }
 </style>
 </head>
@@ -276,7 +275,7 @@ L355 330 L306 312"/>
 <path class="draw"
 d="M194 312 L194 277 M306 312 L306 277"/>
 
-<!-- HEAD WEB PATTERN -->
+<!-- HEAD WEB -->
 
 <g class="draw web">
     <path d="M250 30 L250 310"/>
@@ -284,7 +283,6 @@ d="M194 312 L194 277 M306 312 L306 277"/>
     <path d="M125 205 Q250 230 375 205"/>
     <path d="M155 88 Q250 115 345 88"/>
     <path d="M155 250 Q250 280 345 250"/>
-
     <path d="M250 145 L175 65"/>
     <path d="M250 145 L325 65"/>
     <path d="M250 145 L120 110"/>
@@ -312,7 +310,7 @@ d="M194 312 L194 277 M306 312 L306 277"/>
     <path d="M276 151 Q317 111 357 156 Q342 211 305 215Z"/>
 </g>
 
-<!-- BODY WEB DETAILS -->
+<!-- BODY WEB -->
 
 <g class="draw web">
     <path d="M250 340 L250 570"/>
@@ -346,25 +344,19 @@ d="M194 312 L194 277 M306 312 L306 277"/>
 </svg>
 </div>
 
-<!-- BUTTONS -->
+<!-- ONLY TWO BUTTONS -->
 
 <div class="controls">
 
-    <button class="start" id="startBtn" onclick="startDrawing()">
+    <button class="start" onclick="startDrawing()">
         ▶ START DRAWING
     </button>
 
-    <button class="secondary" onclick="togglePause()" id="pauseBtn">
-        ❚❚ PAUSE
-    </button>
-
-    <button class="secondary" onclick="resetDrawing()">
+    <button class="secondary" onclick="startDrawing()">
         ↻ REPLAY
     </button>
 
 </div>
-
-<!-- PROGRESS -->
 
 <div class="progress-area">
 
@@ -388,85 +380,62 @@ d="M194 312 L194 277 M306 312 L306 277"/>
 <script>
 
 const card = document.getElementById("artCard");
-const paths = document.querySelectorAll(".draw");
+const paths = Array.from(document.querySelectorAll(".draw"));
 
+let animations = [];
 let progressTimer = null;
-let paused = false;
-let started = false;
 let elapsed = 0;
 let totalDuration = 0;
-let lastTick = 0;
+let lastTime = 0;
+let started = false;
 
-const gap = 0.12;
+function startDrawing() {
 
-function prepareDrawing() {
+    clearInterval(progressTimer);
+
+    animations.forEach(animation => animation.cancel());
+    animations = [];
+
+    card.classList.remove("colored");
+
+    document.getElementById("bar").style.width = "0%";
+    document.getElementById("percent").innerText = "0%";
+    document.getElementById("status").innerText = "GETTING READY...";
 
     let delay = 0;
+    const gap = 180;
 
     paths.forEach(path => {
 
         const length = path.getTotalLength();
 
-        path.style.strokeDasharray = length;
-        path.style.strokeDashoffset = length;
-        path.style.animation = "none";
+        const duration = Math.max(800, Math.min(2500, length * 5));
 
-        const duration = Math.max(
-            0.8,
-            Math.min(3.5, length / 250)
+        const animation = path.animate(
+            [
+                { strokeDasharray: length, strokeDashoffset: length },
+                { strokeDasharray: length, strokeDashoffset: 0 }
+            ],
+            {
+                duration: duration,
+                delay: delay,
+                easing: "ease-in-out",
+                fill: "forwards"
+            }
         );
 
-        path.dataset.length = length;
-        path.dataset.delay = delay;
-        path.dataset.duration = duration;
+        animations.push(animation);
 
         delay += duration + gap;
 
     });
 
     totalDuration = delay;
-}
-
-function resetStyles() {
-
-    paths.forEach(path => {
-
-        path.style.animation = "none";
-        path.style.strokeDashoffset = path.dataset.length;
-
-    });
-
-}
-
-function startDrawing() {
-
-    clearInterval(progressTimer);
-
-    resetDrawing();
-
-    prepareDrawing();
-
-    card.classList.remove("colored");
-
-    paused = false;
-    started = true;
     elapsed = 0;
+    lastTime = Date.now();
+    started = true;
 
-    document.getElementById("startBtn").innerText = "▶ RESTART";
-    document.getElementById("pauseBtn").innerText = "❚❚ PAUSE";
     document.getElementById("status").innerText = "DRAWING IN PROGRESS...";
-
-    paths.forEach(path => {
-
-        const duration = Number(path.dataset.duration);
-        const delay = Number(path.dataset.delay);
-
-        path.style.animation =
-            `drawLine ${duration}s linear ${delay}s forwards`;
-
-    });
-
-    lastTick = Date.now();
 
     progressTimer = setInterval(updateProgress, 100);
 
@@ -474,105 +443,36 @@ function startDrawing() {
 
 function updateProgress() {
 
-    if (paused || !started) return;
+    if (!started) return;
 
     const now = Date.now();
 
-    elapsed += (now - lastTick) / 1000;
-    lastTick = now;
+    elapsed += now - lastTime;
+    lastTime = now;
 
-    const percent = Math.min(
-        100,
-        (elapsed / totalDuration) * 100
-    );
+    const percent = Math.min(100, elapsed / totalDuration * 100);
 
     document.getElementById("bar").style.width = percent + "%";
+    document.getElementById("percent").innerText = Math.floor(percent) + "%";
 
-    document.getElementById("percent").innerText =
-        Math.floor(percent) + "%";
-
-    if (percent >= 100) {
+    if (elapsed >= totalDuration) {
 
         clearInterval(progressTimer);
 
+        animations.forEach(animation => animation.finish());
+
         card.classList.add("colored");
 
-        document.getElementById("status").innerText =
-            "SPIDER-MAN COMPLETE!";
-
-        document.getElementById("percent").innerText = "100%";
-
         document.getElementById("bar").style.width = "100%";
+        document.getElementById("percent").innerText = "100%";
+        document.getElementById("status").innerText = "SPIDER-MAN COMPLETE!";
 
         started = false;
     }
 
 }
 
-function togglePause() {
-
-    if (!started) return;
-
-    paused = !paused;
-
-    paths.forEach(path => {
-
-        path.style.animationPlayState =
-            paused ? "paused" : "running";
-
-    });
-
-    if (paused) {
-
-        document.getElementById("pauseBtn").innerText = "▶ RESUME";
-        document.getElementById("status").innerText = "PAUSED";
-
-    } else {
-
-        document.getElementById("pauseBtn").innerText = "❚❚ PAUSE";
-        document.getElementById("status").innerText = "DRAWING IN PROGRESS...";
-
-        lastTick = Date.now();
-
-    }
-
-}
-
-function resetDrawing() {
-
-    clearInterval(progressTimer);
-
-    paused = false;
-    started = false;
-    elapsed = 0;
-
-    card.classList.remove("colored");
-
-    resetStyles();
-
-    document.getElementById("bar").style.width = "0%";
-    document.getElementById("percent").innerText = "0%";
-    document.getElementById("status").innerText = "READY TO DRAW";
-    document.getElementById("startBtn").innerText = "▶ START DRAWING";
-    document.getElementById("pauseBtn").innerText = "❚❚ PAUSE";
-
-}
-
-prepareDrawing();
-resetDrawing();
-
 </script>
-
-<style>
-@keyframes drawLine {
-    from {
-        stroke-dashoffset: var(--unused, 10000);
-    }
-    to {
-        stroke-dashoffset: 0;
-    }
-}
-</style>
 
 </body>
 </html>
