@@ -4,321 +4,435 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cute Spider-Man ❤️</title>
+<title>Cute Spider-Man Drawing</title>
 
 <style>
-* { box-sizing:border-box; margin:0; padding:0; }
+*{box-sizing:border-box;margin:0;padding:0}
 
-body {
-  min-height:100vh;
-  background:#030b28;
-  font-family:'Trebuchet MS',Arial,sans-serif;
+body{
+  background:#030b29;
   color:white;
+  font-family:Arial,sans-serif;
 }
 
-.page {
+.page{
   min-height:100vh;
   display:flex;
-  align-items:center;
   flex-direction:column;
+  align-items:center;
   position:relative;
   overflow:hidden;
-  background:radial-gradient(circle at center,#163b79,#030b28 75%);
+  padding:15px 10px 25px;
+  background:radial-gradient(circle,#183c79,#030b29 75%);
 }
 
-#stars { position:absolute; inset:0; pointer-events:none; }
+#stars{position:absolute;inset:0;pointer-events:none}
 
-.star {
+.star{
   position:absolute;
-  color:#fff2b8;
+  color:#fff2b9;
   animation:twinkle 2s infinite alternate;
 }
 
-@keyframes twinkle {
-  from {opacity:.2;transform:scale(.7)}
-  to {opacity:1;transform:scale(1.3)}
+@keyframes twinkle{
+  from{opacity:.2;transform:scale(.7)}
+  to{opacity:1;transform:scale(1.3)}
 }
 
-h1 {
-  z-index:2;
-  margin-top:22px;
-  font-size:clamp(38px,8vw,72px);
-  letter-spacing:5px;
-  color:white;
-  text-shadow:0 0 12px #ff3154,0 0 30px #448cff;
-}
-
-.subtitle {
-  z-index:2;
-  color:#d8e6ff;
-  letter-spacing:3px;
-  margin:8px 0 17px;
-  font-size:13px;
-}
-
-.canvas {
+h1{
   position:relative;
   z-index:2;
-  width:min(92%,440px);
-  height:min(68vh,590px);
-  min-height:440px;
-  background:white;
-  border:5px solid #d7e8ff;
-  border-radius:9px;
-  box-shadow:0 0 25px #378cff,0 0 50px #174caa;
+  font-size:clamp(38px,8vw,72px);
+  letter-spacing:5px;
+  margin-top:12px;
+  text-shadow:0 0 12px #ff315d,0 0 30px #438cff;
+}
+
+.subtitle{
+  position:relative;
+  z-index:2;
+  color:#d9e8ff;
+  letter-spacing:3px;
+  font-size:13px;
+  margin:8px 0 16px;
+  text-align:center;
+}
+
+.canvas{
+  position:relative;
+  z-index:2;
+  width:min(94%,460px);
+  height:510px;
+  background:#fff;
+  border:5px solid #c6e1ff;
+  border-radius:15px;
+  box-shadow:0 0 25px #3289ff,0 0 50px #174caa;
   display:flex;
   align-items:center;
   justify-content:center;
   overflow:hidden;
 }
 
-svg {
+svg{
   width:100%;
   height:100%;
 }
 
-.sketch {
+.outlines{
   fill:none;
-  stroke:#101010;
-  stroke-width:5;
+  stroke:#151515;
+  stroke-width:6;
   stroke-linecap:round;
   stroke-linejoin:round;
 }
 
-.sketch path,
-.sketch ellipse,
-.sketch circle {
+.outlines path,
+.outlines ellipse,
+.outlines circle{
   stroke-dasharray:1;
   stroke-dashoffset:1;
 }
 
-.head-lines {
-  animation:draw 12s linear forwards;
-  animation-delay:0s;
-}
-.face-lines {
-  animation:draw 8s linear forwards;
-  animation-delay:10s;
-}
-.body-lines {
-  animation:draw 12s linear forwards;
-  animation-delay:17s;
-}
-.arm-lines {
-  animation:draw 12s linear forwards;
-  animation-delay:25s;
-}
-.leg-lines {
-  animation:draw 10s linear forwards;
-  animation-delay:35s;
-}
-.detail-lines {
-  animation:draw 8s linear forwards;
-  animation-delay:43s;
+.playing .head-lines path,
+.playing .head-lines ellipse{
+  animation:trace 10s linear forwards;
 }
 
-@keyframes draw {
-  to {stroke-dashoffset:0}
+.playing .face-lines path,
+.playing .face-lines ellipse{
+  animation:trace 9s linear 10s forwards;
 }
 
-.colours {
+.playing .body-lines path{
+  animation:trace 9s linear 19s forwards;
+}
+
+.playing .arm-lines path,
+.playing .arm-lines circle{
+  animation:trace 11s linear 28s forwards;
+}
+
+.playing .leg-lines path{
+  animation:trace 10s linear 39s forwards;
+}
+
+.playing .detail-lines path{
+  animation:trace 6s linear 47s forwards;
+}
+
+@keyframes trace{
+  to{stroke-dashoffset:0}
+}
+
+.colors{
   opacity:0;
-  animation:paint 5s ease forwards;
-  animation-delay:50s;
 }
 
-@keyframes paint {
-  to {opacity:1}
+.playing .colors{
+  animation:paint 5s ease 50s forwards;
 }
 
-.caption {
+@keyframes paint{
+  to{opacity:1}
+}
+
+/* START BUTTON */
+
+.start-button{
+  position:relative;
+  z-index:3;
+  margin-top:20px;
+  padding:16px 38px;
+  border:2px solid white;
+  border-radius:35px;
+  background:linear-gradient(90deg,#e91e48,#ff557c);
+  color:white;
+  font-size:17px;
+  font-weight:bold;
+  letter-spacing:2px;
+  cursor:pointer;
+  box-shadow:0 0 20px #ff315d;
+  transition:.3s;
+}
+
+.start-button:hover{
+  transform:scale(1.07);
+  box-shadow:0 0 30px #ff315d;
+}
+
+.status{
+  position:relative;
   z-index:2;
-  margin:15px 10px 20px;
-  text-align:center;
+  margin-top:12px;
   color:#d9e8ff;
   font-size:13px;
   letter-spacing:2px;
+  text-align:center;
 }
 
+.footer{
+  position:relative;
+  z-index:2;
+  margin-top:16px;
+  color:#d9e8ff;
+  font-size:12px;
+  letter-spacing:2px;
+  text-align:center;
+}
+
+@media(max-width:500px){
+  .canvas{height:470px}
+  h1{letter-spacing:3px}
+}
 </style>
 </head>
 
 <body>
 
-<div class="page">
+<div class="page" id="page">
 
 <div id="stars"></div>
 
 <h1>SPIDER-MAN</h1>
-<p class="subtitle">✨ A CUTE LITTLE SUPERHERO ✨</p>
+<p class="subtitle">✨ THE CUTEST LITTLE SUPERHERO ✨</p>
 
 <div class="canvas">
 
-<svg viewBox="0 0 500 600"
+<svg viewBox="0 0 500 590"
 xmlns="http://www.w3.org/2000/svg">
 
 <!-- COLOUR LAYER -->
+<g class="colors">
 
-<g class="colours">
+<!-- RED HEAD -->
+<ellipse cx="250" cy="150" rx="137" ry="145"
+fill="#ed172d"/>
 
-<!-- Head -->
-<ellipse cx="250" cy="165" rx="158" ry="170" fill="#ed172c"/>
-
-<!-- Pink highlight -->
-<path d="M112 115 Q125 35 210 25 Q165 55 150 105Z"
+<path d="M125 90 Q150 20 230 12
+Q180 48 155 100Z"
 fill="#ff8294"/>
 
-<!-- Eyes -->
-<path d="M117 175 Q145 105 205 145 Q245 190 204 245 Q148 260 117 175Z"
+<!-- WHITE EYES -->
+<path d="M125 155 Q150 92 205 120
+Q248 155 205 218
+Q150 238 125 155Z"
 fill="white"/>
-<path d="M383 175 Q355 105 295 145 Q255 190 296 245 Q352 260 383 175Z"
+
+<path d="M375 155 Q350 92 295 120
+Q252 155 295 218
+Q350 238 375 155Z"
 fill="white"/>
 
-<!-- Body -->
-<path d="M180 300 Q250 270 320 300
-L355 440 Q250 485 145 440Z"
-fill="#ed172c"/>
+<!-- RED BODY -->
+<path d="M180 270 Q250 245 320 270
+L350 390 Q250 430 150 390Z"
+fill="#ed172d"/>
 
-<!-- Blue sides -->
-<path d="M180 305 L130 430 L190 470 L220 310Z"
-fill="#0870e9"/>
-<path d="M320 305 L370 430 L310 470 L280 310Z"
-fill="#0870e9"/>
+<!-- BLUE SUIT SIDES -->
+<path d="M180 275 L145 380 L195 415 L220 280Z"
+fill="#0873dc"/>
 
-<!-- Arms -->
-<path d="M175 320 Q120 290 75 345 L40 375
-L65 405 Q125 410 190 380Z"
-fill="#ed172c"/>
+<path d="M320 275 L355 380 L305 415 L280 280Z"
+fill="#0873dc"/>
 
-<path d="M325 320 Q380 290 425 345 L460 375
-L435 405 Q375 410 310 380Z"
-fill="#ed172c"/>
+<!-- ARMS -->
+<path d="M180 285 Q140 270 105 315
+L62 345 L42 360 L57 382
+Q105 390 180 350Z"
+fill="#ed172d"/>
 
-<!-- Blue arm details -->
-<path d="M150 355 Q112 348 85 380 L115 401 L175 380Z"
-fill="#0870e9"/>
-<path d="M350 355 Q388 348 415 380 L385 401 L325 380Z"
-fill="#0870e9"/>
+<path d="M320 285 Q360 270 395 315
+L438 345 L458 360 L443 382
+Q395 390 320 350Z"
+fill="#ed172d"/>
 
-<!-- Hands -->
-<g fill="#ed172c">
-<path d="M48 370 Q15 365 12 390 Q10 410 42 405 L75 390Z"/>
-<path d="M452 370 Q485 365 488 390 Q490 410 458 405 L425 390Z"/>
-<path d="M48 375 Q25 330 43 316 Q62 309 69 353Z"/>
-<path d="M452 375 Q475 330 457 316 Q438 309 431 353Z"/>
-<path d="M38 395 Q13 421 35 432 Q59 438 76 404Z"/>
-<path d="M462 395 Q487 421 465 432 Q441 438 424 404Z"/>
+<!-- BLUE ARM PARTS -->
+<path d="M130 315 Q100 305 75 345
+L100 365 L160 345Z" fill="#0873dc"/>
+
+<path d="M370 315 Q400 305 425 345
+L400 365 L340 345Z" fill="#0873dc"/>
+
+<!-- HANDS -->
+<g fill="#ed172d">
+<path d="M48 355 Q15 345 14 375
+Q14 393 43 390 L76 370Z"/>
+
+<path d="M452 355 Q485 345 486 375
+Q486 393 457 390 L424 370Z"/>
+
+<path d="M48 360 Q20 320 42 307
+Q61 302 72 347Z"/>
+
+<path d="M452 360 Q480 320 458 307
+Q439 302 428 347Z"/>
+
+<path d="M40 378 Q15 398 36 417
+Q57 425 76 390Z"/>
+
+<path d="M460 378 Q485 398 464 417
+Q443 425 424 390Z"/>
 </g>
 
-<!-- Legs, crouching -->
-<path d="M185 425
-Q125 410 115 475
-Q112 525 175 540
-Q210 550 245 490
-L250 455Z"
-fill="#0870e9"/>
+<!-- CROUCHING LEGS -->
+<path d="M185 385
+Q135 365 105 415
+Q75 460 128 490
+Q160 508 208 460
+L250 415Z"
+fill="#0873dc"/>
 
-<path d="M315 425
-Q375 410 385 475
-Q388 525 325 540
-Q290 550 255 490
-L250 455Z"
-fill="#0870e9"/>
+<path d="M315 385
+Q365 365 395 415
+Q425 460 372 490
+Q340 508 292 460
+L250 415Z"
+fill="#0873dc"/>
 
-<!-- Red boots -->
-<path d="M145 510 Q155 535 190 555
-Q210 568 220 540 L235 495 L180 470Z"
-fill="#ed172c"/>
+<!-- RED BOOTS -->
+<path d="M125 475 Q100 485 105 515
+L175 520 Q200 515 195 490
+L160 465Z"
+fill="#ed172d"/>
 
-<path d="M355 510 Q345 535 310 555
-Q290 568 280 540 L265 495 L320 470Z"
-fill="#ed172c"/>
+<path d="M375 475 Q400 485 395 515
+L325 520 Q300 515 305 490
+L340 465Z"
+fill="#ed172d"/>
 
 </g>
 
-<!-- DRAWING OUTLINES -->
+<!-- BLACK OUTLINE DRAWING -->
+<g class="outlines">
 
-<g class="sketch">
-
-<!-- Head outline -->
+<!-- HEAD -->
 <g class="head-lines">
-<ellipse pathLength="1" cx="250" cy="165" rx="158" ry="170"/>
+<ellipse pathLength="1" cx="250" cy="150"
+rx="137" ry="145"/>
 
-<path pathLength="1" d="M110 90 Q180 0 250 0 Q320 0 390 90"/>
+<path pathLength="1"
+d="M120 90 Q160 5 250 5
+Q340 5 380 90"/>
 </g>
 
-<!-- Eyes and mask web -->
+<!-- FACE AND EYES -->
 <g class="face-lines">
-<path pathLength="1" d="M117 175 Q145 105 205 145 Q245 190 204 245 Q148 260 117 175Z"/>
-<path pathLength="1" d="M383 175 Q355 105 295 145 Q255 190 296 245 Q352 260 383 175Z"/>
 
-<path pathLength="1" d="M250 0 L250 330"/>
-<path pathLength="1" d="M95 165 L405 165"/>
-<path pathLength="1" d="M125 65 L375 270"/>
-<path pathLength="1" d="M375 65 L125 270"/>
-<path pathLength="1" d="M155 25 Q185 105 250 100 Q315 105 345 25"/>
-<path pathLength="1" d="M105 115 Q180 185 250 165 Q320 185 395 115"/>
-<path pathLength="1" d="M125 245 Q190 220 250 275 Q310 220 375 245"/>
-<ellipse pathLength="1" cx="250" cy="270" rx="23" ry="17"/>
+<path pathLength="1"
+d="M125 155 Q150 92 205 120
+Q248 155 205 218
+Q150 238 125 155Z"/>
+
+<path pathLength="1"
+d="M375 155 Q350 92 295 120
+Q252 155 295 218
+Q350 238 375 155Z"/>
+
+<!-- MASK WEB PATTERN -->
+<path pathLength="1"
+d="M250 8 L250 290
+M115 150 L385 150
+M135 55 L365 245
+M365 55 L135 245
+M140 95 Q195 140 250 115
+Q305 140 360 95
+M130 205 Q195 175 250 230
+Q305 175 370 205
+M165 30 Q195 85 250 85
+Q305 85 335 30"/>
+
 </g>
 
-<!-- Body -->
+<!-- BODY -->
 <g class="body-lines">
-<path pathLength="1" d="M180 300 Q250 270 320 300 L355 440 Q250 485 145 440Z"/>
-<path pathLength="1" d="M250 295 L250 468"/>
-<path pathLength="1" d="M195 315 L305 315"/>
-<path pathLength="1" d="M190 350 L310 350"/>
-<path pathLength="1" d="M180 390 L320 390"/>
+
+<path pathLength="1"
+d="M180 270 Q250 245 320 270
+L350 390 Q250 430 150 390Z"/>
+
+<path pathLength="1" d="M250 270 L250 415"/>
+<path pathLength="1" d="M185 300 L315 300"/>
+<path pathLength="1" d="M175 340 L325 340"/>
+<path pathLength="1" d="M165 375 L335 375"/>
+
 </g>
 
-<!-- Arms and fingers -->
+<!-- EXTENDED ARMS AND HANDS -->
 <g class="arm-lines">
-<path pathLength="1" d="M180 310 Q120 285 75 345 L40 375 Q10 380 12 395 Q12 415 45 405 L65 405 Q100 420 190 380Z"/>
 
-<path pathLength="1" d="M320 310 Q380 285 425 345 L460 375 Q490 380 488 395 Q488 415 455 405 L435 405 Q400 420 310 380Z"/>
+<path pathLength="1"
+d="M180 285 Q140 270 105 315
+L62 345 L42 360 L57 382
+Q105 390 180 350Z"/>
 
-<path pathLength="1" d="M48 370 Q20 330 43 316 Q62 309 69 353"/>
-<path pathLength="1" d="M452 370 Q480 330 457 316 Q438 309 431 353"/>
-<path pathLength="1" d="M38 395 Q13 421 35 432 Q59 438 76 404"/>
-<path pathLength="1" d="M462 395 Q487 421 465 432 Q441 438 424 404"/>
+<path pathLength="1"
+d="M320 285 Q360 270 395 315
+L438 345 L458 360 L443 382
+Q395 390 320 350Z"/>
 
-<path pathLength="1" d="M55 355 L68 380 L88 385"/>
-<path pathLength="1" d="M445 355 L432 380 L412 385"/>
-<path pathLength="1" d="M40 388 L67 395"/>
-<path pathLength="1" d="M460 388 L433 395"/>
+<!-- Fingers on left -->
+<path pathLength="1" d="M48 355 Q15 345 14 375 Q14 393 43 390 L76 370Z"/>
+<path pathLength="1" d="M48 360 Q20 320 42 307 Q61 302 72 347Z"/>
+<path pathLength="1" d="M40 378 Q15 398 36 417 Q57 425 76 390Z"/>
+<path pathLength="1" d="M25 367 L45 371 L61 356"/>
+
+<!-- Fingers on right -->
+<path pathLength="1" d="M452 355 Q485 345 486 375 Q486 393 457 390 L424 370Z"/>
+<path pathLength="1" d="M452 360 Q480 320 458 307 Q439 302 428 347Z"/>
+<path pathLength="1" d="M460 378 Q485 398 464 417 Q443 425 424 390Z"/>
+<path pathLength="1" d="M475 367 L455 371 L439 356"/>
+
 </g>
 
-<!-- Legs -->
+<!-- FOLDED LEGS -->
 <g class="leg-lines">
-<path pathLength="1" d="M185 425 Q125 410 115 475 Q112 525 175 540 Q210 550 245 490 L250 455Z"/>
-<path pathLength="1" d="M315 425 Q375 410 385 475 Q388 525 325 540 Q290 550 255 490 L250 455Z"/>
 
-<path pathLength="1" d="M145 510 Q155 535 190 555 Q210 568 220 540 L235 495"/>
-<path pathLength="1" d="M355 510 Q345 535 310 555 Q290 568 280 540 L265 495"/>
+<path pathLength="1"
+d="M185 385 Q135 365 105 415
+Q75 460 128 490
+Q160 508 208 460 L250 415Z"/>
 
-<path pathLength="1" d="M145 475 Q190 495 215 480"/>
-<path pathLength="1" d="M355 475 Q310 495 285 480"/>
+<path pathLength="1"
+d="M315 385 Q365 365 395 415
+Q425 460 372 490
+Q340 508 292 460 L250 415Z"/>
+
+<path pathLength="1"
+d="M125 475 Q100 485 105 515
+L175 520 Q200 515 195 490 L160 465Z"/>
+
+<path pathLength="1"
+d="M375 475 Q400 485 395 515
+L325 520 Q300 515 305 490 L340 465Z"/>
+
 </g>
 
-<!-- Final details -->
+<!-- SPIDER LOGO AND SUIT DETAILS -->
 <g class="detail-lines">
-<!-- Spider symbol -->
-<path pathLength="1" d="M250 325
-L240 342 L225 337 L235 350
-L225 367 L250 356 L275 367
-L265 350 L275 337 L260 342Z"/>
 
-<!-- Suit web details -->
-<path pathLength="1" d="M215 315 L215 405 L225 440"/>
-<path pathLength="1" d="M285 315 L285 405 L275 440"/>
-<path pathLength="1" d="M200 350 L225 370 L250 350 L275 370 L300 350"/>
-<path pathLength="1" d="M200 390 L225 410 L250 390 L275 410 L300 390"/>
+<path pathLength="1"
+d="M250 305 L240 325 L220 319
+L235 338 L220 355 L250 345
+L280 355 L265 338 L280 319
+L260 325Z"/>
 
-<!-- Gloves and boots details -->
-<path pathLength="1" d="M45 375 L70 385 L55 400"/>
-<path pathLength="1" d="M455 375 L430 385 L445 400"/>
-<path pathLength="1" d="M165 525 L195 540 L210 550"/>
-<path pathLength="1" d="M335 525 L305 540 L290 550"/>
+<path pathLength="1"
+d="M200 300 L220 320 L250 300
+L280 320 L300 300"/>
+
+<path pathLength="1"
+d="M180 350 L220 370 L250 350
+L280 370 L320 350"/>
+
+<path pathLength="1"
+d="M185 390 L220 405 L250 390
+L280 405 L315 390"/>
+
+<path pathLength="1"
+d="M120 475 L160 490 L190 490"/>
+
+<path pathLength="1"
+d="M380 475 L340 490 L310 490"/>
 
 </g>
 
@@ -327,14 +441,22 @@ L265 350 L275 337 L260 342Z"/>
 
 </div>
 
-<p class="caption">✨ YOUR FRIENDLY NEIGHBORHOOD SPIDER-MAN ✨</p>
+<button class="start-button" id="start">
+▶ START DRAWING
+</button>
+
+<p class="status" id="status">55 SECONDS OF SPIDER-MAN MAGIC ✨</p>
+
+<p class="footer">
+✦ YOUR FRIENDLY NEIGHBORHOOD SPIDER-MAN ✦
+</p>
 
 </div>
 
 <script>
 const stars=document.getElementById("stars");
 
-for(let i=0;i<90;i++){
+for(let i=0;i<85;i++){
   const s=document.createElement("span");
   s.className="star";
   s.textContent=Math.random()>.5?"✦":"✧";
@@ -344,6 +466,31 @@ for(let i=0;i<90;i++){
   s.style.animationDelay=Math.random()*3+"s";
   stars.appendChild(s);
 }
+
+const page=document.getElementById("page");
+const button=document.getElementById("start");
+const status=document.getElementById("status");
+
+button.addEventListener("click",()=>{
+  page.classList.remove("playing");
+
+  void page.offsetWidth;
+
+  page.classList.add("playing");
+
+  button.textContent="⏳ DRAWING...";
+  status.textContent="WATCH SPIDER-MAN COME TO LIFE ✨";
+
+  button.disabled=true;
+  button.style.opacity=".75";
+
+  setTimeout(()=>{
+    button.disabled=false;
+    button.style.opacity="1";
+    button.textContent="↻ DRAW AGAIN";
+    status.textContent="YOUR SPIDER-MAN IS COMPLETE! ❤️";
+  },55000);
+});
 </script>
 
 </body>
