@@ -7,393 +7,245 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-
-body{
-  background:#030a27;
-  color:white;
-  font-family:Arial,sans-serif;
-}
-
+body{background:#030a27;color:white;font-family:Arial,sans-serif}
 .page{
-  min-height:100vh;
-  padding:15px 12px 30px;
-  display:flex;
-  align-items:center;
-  flex-direction:column;
-  position:relative;
-  overflow:hidden;
-  background:radial-gradient(circle,#173c7c,#030a27 78%);
+min-height:100vh;padding:15px 12px 30px;
+display:flex;align-items:center;flex-direction:column;
+position:relative;overflow:hidden;
+background:radial-gradient(circle,#173c7c,#030a27 78%);
 }
-
-#stars{
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-}
-
-.star{
-  position:absolute;
-  color:#fff2b9;
-  animation:twinkle 2s infinite alternate;
-}
-
+#stars{position:absolute;inset:0;pointer-events:none}
+.star{position:absolute;color:#fff2b9;animation:twinkle 2s infinite alternate}
 @keyframes twinkle{
-  from{opacity:.2;transform:scale(.7)}
-  to{opacity:1;transform:scale(1.3)}
+from{opacity:.2;transform:scale(.7)}
+to{opacity:1;transform:scale(1.3)}
 }
-
 h1{
-  z-index:2;
-  text-align:center;
-  margin-top:15px;
-  font-size:clamp(36px,8vw,72px);
-  letter-spacing:5px;
-  text-shadow:0 0 12px #ff315d,0 0 30px #438cff;
+z-index:2;text-align:center;margin-top:15px;
+font-size:clamp(36px,8vw,72px);letter-spacing:5px;
+text-shadow:0 0 12px #ff315d,0 0 30px #438cff;
 }
-
 .subtitle{
-  z-index:2;
-  text-align:center;
-  margin:8px 0 18px;
-  font-size:13px;
-  letter-spacing:2px;
-  color:#d8e7ff;
+z-index:2;text-align:center;margin:8px 0 18px;
+font-size:13px;letter-spacing:2px;color:#d8e7ff;
 }
-
 .canvas{
-  z-index:2;
-  width:min(94%,450px);
-  height:490px;
-  background:white;
-  border:5px solid #c9e4ff;
-  border-radius:15px;
-  box-shadow:0 0 25px #388cff,0 0 50px #174caa;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  overflow:hidden;
+z-index:2;width:min(94%,450px);height:490px;
+background:white;border:5px solid #c9e4ff;
+border-radius:15px;box-shadow:0 0 25px #388cff,0 0 50px #174caa;
+display:flex;align-items:center;justify-content:center;overflow:hidden;
 }
-
-svg{
-  width:100%;
-  height:100%;
-}
-
-.fills{
-  opacity:0;
-}
-
-.fills.show{
-  animation:colourIn 3s ease forwards;
-}
-
-@keyframes colourIn{
-  from{opacity:0}
-  to{opacity:1}
-}
-
-#outlines{
-  visibility:hidden;
-}
-
+svg{width:100%;height:100%}
+.fills{opacity:0}
+.fills.show{animation:colourIn 3s ease forwards}
+@keyframes colourIn{from{opacity:0}to{opacity:1}}
+#outlines{visibility:hidden}
 .outlines path{
-  fill:none;
-  stroke:#111;
-  stroke-width:4.5;
-  stroke-linecap:round;
-  stroke-linejoin:round;
+fill:none;stroke:#111;stroke-width:4.5;
+stroke-linecap:round;stroke-linejoin:round;
 }
-
 .start-button{
-  z-index:3;
-  margin-top:20px;
-  padding:16px 35px;
-  border:2px solid white;
-  border-radius:40px;
-  background:linear-gradient(100deg,#ed1745,#ff668a);
-  color:white;
-  font-size:17px;
-  font-weight:bold;
-  letter-spacing:2px;
-  cursor:pointer;
-  box-shadow:0 0 20px #ff315d;
+z-index:3;margin-top:20px;padding:16px 35px;
+border:2px solid white;border-radius:40px;
+background:linear-gradient(100deg,#ed1745,#ff668a);
+color:white;font-size:17px;font-weight:bold;
+letter-spacing:2px;cursor:pointer;box-shadow:0 0 20px #ff315d;
 }
-
-.start-button:disabled{
-  opacity:.7;
-  cursor:wait;
-}
-
+.start-button:disabled{opacity:.7;cursor:wait}
 .status{
-  z-index:2;
-  margin-top:13px;
-  color:#dceaff;
-  text-align:center;
-  font-size:13px;
-  letter-spacing:1px;
+z-index:2;margin-top:13px;color:#dceaff;
+text-align:center;font-size:13px;letter-spacing:1px;
 }
-
 .footer{
-  z-index:2;
-  margin-top:17px;
-  color:#dceaff;
-  text-align:center;
-  font-size:12px;
-  letter-spacing:2px;
+z-index:2;margin-top:17px;color:#dceaff;
+text-align:center;font-size:12px;letter-spacing:2px;
 }
-
 @media(max-width:500px){
-  .canvas{height:440px}
-  h1{letter-spacing:3px}
+.canvas{height:440px}
+h1{letter-spacing:3px}
 }
 </style>
 </head>
 
 <body>
-
 <div class="page">
-
 <div id="stars"></div>
 
 <h1>SPIDER-MAN</h1>
-
-<p class="subtitle">
-✨ A LITTLE SUPERHERO MAGIC ✨
-</p>
+<p class="subtitle">✨ A LITTLE SUPERHERO MAGIC ✨</p>
 
 <div class="canvas">
+<svg viewBox="0 0 500 550" xmlns="http://www.w3.org/2000/svg">
 
-<svg viewBox="0 0 500 550"
-xmlns="http://www.w3.org/2000/svg">
-
-<!-- COLOUR LAYER -->
-
+<!-- COLOURS -->
 <g class="fills" id="fills">
 
-<!-- HEAD -->
-<ellipse cx="250" cy="145" rx="137" ry="142"
-fill="#ed1734"/>
+<!-- FACE: SAME DESIGN -->
+<ellipse cx="250" cy="145" rx="137" ry="142" fill="#ed1734"/>
+<path d="M125 90 Q155 20 230 12 Q185 42 155 105Z" fill="#ff8799"/>
 
-<path d="M125 90 Q155 20 230 12 Q185 42 155 105Z"
-fill="#ff8799"/>
+<path d="M125 150 Q143 88 204 112 Q246 140 210 220 Q155 243 125 150Z" fill="white"/>
+<path d="M375 150 Q357 88 296 112 Q254 140 290 220 Q345 243 375 150Z" fill="white"/>
 
-<!-- EYES -->
-<path d="M125 150 Q143 88 204 112
-Q246 140 210 220 Q155 243 125 150Z"
-fill="white"/>
+<!-- ARMS BEHIND BODY -->
+<path d="M185 280 Q150 267 120 300 Q95 325 65 345
+L42 360 L57 382 Q105 390 180 350Z" fill="#ed1734"/>
 
-<path d="M375 150 Q357 88 296 112
-Q254 140 290 220 Q345 243 375 150Z"
-fill="white"/>
+<path d="M315 280 Q350 267 380 300 Q405 325 435 345
+L458 360 L443 382 Q395 390 320 350Z" fill="#ed1734"/>
 
-<!-- BODY -->
-<path d="M180 270 Q250 245 320 270
-L350 390 Q250 430 150 390Z"
-fill="#ed1734"/>
-
-<!-- BLUE SUIT -->
-<path d="M180 275 L150 380 L195 410 L220 280Z"
-fill="#0873df"/>
-
-<path d="M320 275 L350 380 L305 410 L280 280Z"
-fill="#0873df"/>
-
-<!-- ARMS -->
-<path d="M180 285 Q140 270 105 315
-L62 345 L42 360 L57 382
-Q105 390 180 350Z"
-fill="#ed1734"/>
-
-<path d="M320 285 Q360 270 395 315
-L438 345 L458 360 L443 382
-Q395 390 320 350Z"
-fill="#ed1734"/>
-
-<!-- BLUE ARM PARTS -->
-<path d="M135 310 L85 345 L110 370 L165 340Z"
-fill="#0873df"/>
-
-<path d="M365 310 L415 345 L390 370 L335 340Z"
-fill="#0873df"/>
+<!-- BLUE ARM PANELS -->
+<path d="M145 300 L95 340 L115 365 L165 337Z" fill="#0873df"/>
+<path d="M355 300 L405 340 L385 365 L335 337Z" fill="#0873df"/>
 
 <!-- HANDS -->
 <g fill="#ed1734">
+<path d="M50 356 L15 345 Q0 340 8 365 L15 385 Q35 400 65 380Z"/>
+<path d="M25 360 Q5 325 25 310 Q43 303 55 343Z"/>
+<path d="M40 382 Q10 395 28 417 Q48 431 70 390Z"/>
 
-<path d="M50 356 L15 345 Q0 340 8 365
-L15 385 Q35 400 65 380Z"/>
-
-<path d="M450 356 L485 345 Q500 340 492 365
-L485 385 Q465 400 435 380Z"/>
-
-<path d="M25 360 Q5 325 25 310
-Q43 303 55 343Z"/>
-
-<path d="M475 360 Q495 325 475 310
-Q457 303 445 343Z"/>
-
-<path d="M40 382 Q10 395 28 417
-Q48 431 70 390Z"/>
-
-<path d="M460 382 Q490 395 472 417
-Q452 431 430 390Z"/>
-
+<path d="M450 356 L485 345 Q500 340 492 365 L485 385 Q465 400 435 380Z"/>
+<path d="M475 360 Q495 325 475 310 Q457 303 445 343Z"/>
+<path d="M460 382 Q490 395 472 417 Q452 431 430 390Z"/>
 </g>
 
+<!-- BODY -->
+<path d="M180 270 Q250 245 320 270
+Q335 280 330 305
+L350 390 Q250 425 150 390
+L170 305 Q165 280 180 270Z"
+fill="#ed1734"/>
+
+<!-- BLUE SUIT SIDES -->
+<path d="M180 278 Q170 310 155 385
+Q170 400 198 407
+L225 282 Q202 274 180 278Z"
+fill="#0873df"/>
+
+<path d="M320 278 Q330 310 345 385
+Q330 400 302 407
+L275 282 Q298 274 320 278Z"
+fill="#0873df"/>
+
 <!-- LEGS -->
-<path d="M185 385 Q130 360 105 420
-Q80 470 130 490 Q170 510 220 455
+<path d="M185 385 Q145 365 120 405
+Q92 450 125 480
+Q165 505 220 450
 L250 415Z"
 fill="#0873df"/>
 
-<path d="M315 385 Q370 360 395 420
-Q420 470 370 490 Q330 510 280 455
+<path d="M315 385 Q355 365 380 405
+Q408 450 375 480
+Q335 505 280 450
 L250 415Z"
 fill="#0873df"/>
 
 <!-- SHOES -->
-<path d="M125 470 Q95 480 105 510
-L175 520 Q205 520 190 490 L160 465Z"
+<path d="M125 465 Q100 475 105 505
+Q125 520 180 518
+Q200 510 185 485 L155 465Z"
 fill="#ed1734"/>
 
-<path d="M375 470 Q405 480 395 510
-L325 520 Q295 520 310 490 L340 465Z"
+<path d="M375 465 Q400 475 395 505
+Q375 520 320 518
+Q300 510 315 485 L345 465Z"
 fill="#ed1734"/>
 
 </g>
 
 <!-- BLACK OUTLINES -->
-
 <g id="outlines" class="outlines">
 
-<!-- HEAD -->
-<path d="M250 5
-C325 5 390 65 390 145
+<!-- FACE: SAME -->
+<path d="M250 5 C325 5 390 65 390 145
 C390 225 330 287 250 287
 C170 287 110 225 110 145
 C110 65 175 5 250 5Z"/>
 
-<!-- EYES -->
 <path d="M125 150 Q143 88 204 112
 Q246 140 210 220 Q155 243 125 150Z"/>
 
 <path d="M375 150 Q357 88 296 112
 Q254 140 290 220 Q345 243 375 150Z"/>
 
-<!-- WEB CLIPPING -->
+<!-- FACE WEB -->
 <defs>
 <clipPath id="webArea">
-<path fill-rule="evenodd"
-clip-rule="evenodd"
-d="
-M250 5 C325 5 390 65 390 145
+<path fill-rule="evenodd" clip-rule="evenodd"
+d="M250 5 C325 5 390 65 390 145
 C390 225 330 287 250 287
 C170 287 110 225 110 145
 C110 65 175 5 250 5Z
-
-M125 150 Q143 88 204 112
-Q246 140 210 220 Q155 243 125 150Z
-
-M375 150 Q357 88 296 112
-Q254 140 290 220 Q345 243 375 150Z
-"/>
+M125 150 Q143 88 204 112 Q246 140 210 220 Q155 243 125 150Z
+M375 150 Q357 88 296 112 Q254 140 290 220 Q345 243 375 150Z"/>
 </clipPath>
 </defs>
 
-<!-- WEB LINES -->
 <g clip-path="url(#webArea)">
-
 <path d="M250 5 L250 287"/>
-
-<path d="M110 145 Q180 145 250 145
-Q320 145 390 145"/>
-
-<path d="M135 55 Q190 112 250 105
-Q310 112 365 55"/>
-
-<path d="M115 95 Q180 155 250 130
-Q320 155 385 95"/>
-
-<path d="M115 205 Q180 170 250 235
-Q320 170 385 205"/>
-
-<path d="M145 255 Q195 220 250 270
-Q305 220 355 255"/>
-
+<path d="M110 145 Q180 145 250 145 Q320 145 390 145"/>
+<path d="M135 55 Q190 112 250 105 Q310 112 365 55"/>
+<path d="M115 95 Q180 155 250 130 Q320 155 385 95"/>
+<path d="M115 205 Q180 170 250 235 Q320 170 385 205"/>
+<path d="M145 255 Q195 220 250 270 Q305 220 355 255"/>
 </g>
 
-<!-- BODY -->
-<path d="M205 265 Q250 280 295 265
-L320 285 L350 390 Q250 430 150 390
-L180 285Z"/>
+<!-- ARM OUTLINES -->
+<path d="M185 280 Q150 267 120 300 Q95 325 65 345
+L42 360 L57 382 Q105 390 180 350Z"/>
 
-<path d="M250 275 L250 414"/>
+<path d="M315 280 Q350 267 380 300 Q405 325 435 345
+L458 360 L443 382 Q395 390 320 350Z"/>
 
-<path d="M185 310 Q250 325 315 310"/>
+<!-- HAND DETAILS -->
+<path d="M50 356 L15 345 Q0 340 8 365 L15 385 Q35 400 65 380Z"/>
+<path d="M25 360 Q5 325 25 310 Q43 303 55 343Z"/>
+<path d="M40 382 Q10 395 28 417 Q48 431 70 390Z"/>
 
-<path d="M165 355 Q250 375 335 355"/>
+<path d="M450 356 L485 345 Q500 340 492 365 L485 385 Q465 400 435 380Z"/>
+<path d="M475 360 Q495 325 475 310 Q457 303 445 343Z"/>
+<path d="M460 382 Q490 395 472 417 Q452 431 430 390Z"/>
 
-<path d="M160 385 Q250 410 340 385"/>
+<!-- BODY OUTER SHAPE -->
+<path d="M180 270 Q250 245 320 270
+Q335 280 330 305
+L350 390 Q250 425 150 390
+L170 305 Q165 280 180 270Z"/>
 
-<!-- ARMS -->
-<path d="M180 285 Q140 270 105 315
-L62 345 L42 360 L57 382
-Q105 390 180 350Z"/>
+<!-- CLEAN SUIT SEAMS -->
+<path d="M250 278 L250 410"/>
+<path d="M180 285 Q195 300 220 300"/>
+<path d="M320 285 Q305 300 280 300"/>
 
-<path d="M320 285 Q360 270 395 315
-L438 345 L458 360 L443 382
-Q395 390 320 350Z"/>
+<path d="M180 278 Q170 310 155 385"/>
+<path d="M320 278 Q330 310 345 385"/>
 
-<!-- LEFT HAND -->
-<path d="M50 356 L15 345 Q0 340 8 365
-L15 385 Q35 400 65 380Z"/>
+<!-- CENTRED SPIDER SYMBOL -->
+<path d="M250 310 L240 326 L225 320
+L237 338 L225 353 L250 345
+L275 353 L263 338 L275 320
+L260 326Z"/>
 
-<path d="M25 360 Q5 325 25 310
-Q43 303 55 343Z"/>
+<path d="M250 345 L250 363"/>
 
-<path d="M40 382 Q10 395 28 417
-Q48 431 70 390Z"/>
-
-<!-- RIGHT HAND -->
-<path d="M450 356 L485 345 Q500 340 492 365
-L485 385 Q465 400 435 380Z"/>
-
-<path d="M475 360 Q495 325 475 310
-Q457 303 445 343Z"/>
-
-<path d="M460 382 Q490 395 472 417
-Q452 431 430 390Z"/>
-
-<path d="M18 360 L42 370 L58 354"/>
-
-<path d="M482 360 L458 370 L442 354"/>
-
-<!-- LEGS -->
-<path d="M185 385 Q130 360 105 420
-Q80 470 130 490 Q170 510 220 455
+<!-- LEG OUTLINES -->
+<path d="M185 385 Q145 365 120 405
+Q92 450 125 480 Q165 505 220 450
 L250 415Z"/>
 
-<path d="M315 385 Q370 360 395 420
-Q420 470 370 490 Q330 510 280 455
+<path d="M315 385 Q355 365 380 405
+Q408 450 375 480 Q335 505 280 450
 L250 415Z"/>
 
-<!-- SHOES -->
-<path d="M125 470 Q95 480 105 510
-L175 520 Q205 520 190 490 L160 465Z"/>
+<!-- SHOE OUTLINES -->
+<path d="M125 465 Q100 475 105 505
+Q125 520 180 518 Q200 510 185 485 L155 465Z"/>
 
-<path d="M375 470 Q405 480 395 510
-L325 520 Q295 520 310 490 L340 465Z"/>
+<path d="M375 465 Q400 475 395 505
+Q375 520 320 518 Q300 510 315 485 L345 465Z"/>
 
-<path d="M120 485 L160 500 L185 495"/>
-
-<path d="M380 485 L340 500 L315 495"/>
-
-<!-- SPIDER SYMBOL -->
-<path d="M250 305 L240 325 L220 319
-L235 340 L220 357 L250 345
-L280 357 L265 340 L280 319 L260 325Z"/>
-
-<path d="M190 300 L220 320 L250 300
-L280 320 L310 300"/>
+<path d="M120 490 Q150 505 185 500"/>
+<path d="M380 490 Q350 505 315 500"/>
 
 </g>
 </svg>
@@ -410,150 +262,116 @@ PRESS START TO DRAW SPIDER-MAN ✨
 <p class="footer">
 ✦ YOUR FRIENDLY NEIGHBORHOOD SPIDER-MAN ✦
 </p>
-
 </div>
 
 <script>
-
-/* STARS */
-
 const stars=document.getElementById("stars");
 
 for(let i=0;i<85;i++){
-  const s=document.createElement("span");
-
-  s.className="star";
-  s.textContent=Math.random()>.5?"✦":"✧";
-  s.style.left=Math.random()*100+"%";
-  s.style.top=Math.random()*100+"%";
-  s.style.fontSize=(8+Math.random()*16)+"px";
-  s.style.animationDelay=Math.random()*3+"s";
-
-  stars.appendChild(s);
+const s=document.createElement("span");
+s.className="star";
+s.textContent=Math.random()>.5?"✦":"✧";
+s.style.left=Math.random()*100+"%";
+s.style.top=Math.random()*100+"%";
+s.style.fontSize=(8+Math.random()*16)+"px";
+s.style.animationDelay=Math.random()*3+"s";
+stars.appendChild(s);
 }
-
-/* DRAWING ANIMATION */
 
 const button=document.getElementById("startButton");
 const status=document.getElementById("status");
 const outlineGroup=document.getElementById("outlines");
-
-/* IMPORTANT: Do not animate the hidden clipPath definition */
-const paths=Array.from(
-  document.querySelectorAll(
-    "#outlines > path, #outlines > g > path"
-  )
-);
-
 const fills=document.getElementById("fills");
+
+/* Select visible drawing paths, not clipPath definitions */
+const paths=Array.from(
+document.querySelectorAll("#outlines > path, #outlines > g > path")
+);
 
 let timers=[];
 let animations=[];
 let running=false;
 
 function resetDrawing(){
+timers.forEach(clearTimeout);
+timers=[];
 
-  timers.forEach(clearTimeout);
-  timers=[];
+animations.forEach(a=>a.cancel());
+animations=[];
 
-  animations.forEach(a=>a.cancel());
-  animations=[];
+fills.classList.remove("show");
+outlineGroup.style.visibility="hidden";
 
-  fills.classList.remove("show");
+paths.forEach(p=>{
+p.style.strokeDasharray="";
+p.style.strokeDashoffset="";
+});
 
-  outlineGroup.style.visibility="hidden";
-
-  paths.forEach(p=>{
-    p.style.strokeDasharray="";
-    p.style.strokeDashoffset="";
-  });
-
-  void document.body.offsetWidth;
+void document.body.offsetWidth;
 }
 
 button.addEventListener("click",()=>{
+if(running)return;
 
-  if(running)return;
+resetDrawing();
 
-  resetDrawing();
+running=true;
+button.disabled=true;
+button.textContent="⏳ DRAWING...";
+status.textContent="GET READY... ✨";
 
-  running=true;
-  button.disabled=true;
-  button.textContent="⏳ DRAWING...";
-  status.textContent="GET READY... ✨";
+/* ONE SECOND BLANK */
+timers.push(setTimeout(()=>{
+if(!running)return;
 
-  /* FIRST 1 SECOND COMPLETELY BLANK */
+outlineGroup.style.visibility="visible";
+status.textContent="SLOWLY DRAWING THE OUTLINES 🖤";
 
-  timers.push(setTimeout(()=>{
+const lengths=paths.map(p=>p.getTotalLength());
+const total=lengths.reduce((sum,n)=>sum+n,0);
+let elapsed=0;
 
-    if(!running)return;
+paths.forEach((p,i)=>{
+const length=lengths[i];
+const duration=(length/total)*45000;
 
-    outlineGroup.style.visibility="visible";
+p.style.strokeDasharray=length;
+p.style.strokeDashoffset=length;
 
-    status.textContent="SLOWLY DRAWING THE OUTLINES 🖤";
+const anim=p.animate(
+[
+{strokeDashoffset:length},
+{strokeDashoffset:0}
+],
+{
+duration:duration,
+delay:elapsed,
+easing:"linear",
+fill:"forwards"
+}
+);
 
-    const lengths=paths.map(p=>p.getTotalLength());
-
-    const total=lengths.reduce((sum,n)=>sum+n,0);
-
-    let elapsed=0;
-
-    paths.forEach((p,i)=>{
-
-      const length=lengths[i];
-
-      const duration=(length/total)*45000;
-
-      p.style.strokeDasharray=length;
-      p.style.strokeDashoffset=length;
-
-      const anim=p.animate(
-        [
-          {strokeDashoffset:length},
-          {strokeDashoffset:0}
-        ],
-        {
-          duration:duration,
-          delay:elapsed,
-          easing:"linear",
-          fill:"forwards"
-        }
-      );
-
-      animations.push(anim);
-
-      elapsed+=duration;
-
-    });
-
-  },1000));
-
-  /* COLOURS AFTER 46 SECONDS */
-
-  timers.push(setTimeout(()=>{
-
-    status.textContent="ADDING THE COLOURS ❤️";
-
-    fills.classList.add("show");
-
-  },46000));
-
-  /* FINISH AFTER 49 SECONDS */
-
-  timers.push(setTimeout(()=>{
-
-    running=false;
-
-    button.disabled=false;
-
-    button.textContent="↻ DRAW AGAIN";
-
-    status.textContent="SPIDER-MAN IS READY! ❤️🕷️";
-
-  },49000));
-
+animations.push(anim);
+elapsed+=duration;
 });
 
+},1000));
+
+/* COLOURS AFTER DRAWING */
+timers.push(setTimeout(()=>{
+status.textContent="ADDING THE COLOURS ❤️";
+fills.classList.add("show");
+},46000));
+
+/* FINISH */
+timers.push(setTimeout(()=>{
+running=false;
+button.disabled=false;
+button.textContent="↻ DRAW AGAIN";
+status.textContent="SPIDER-MAN IS READY! ❤️🕷️";
+},49000));
+
+});
 </script>
 
 </body>
