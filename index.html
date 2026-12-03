@@ -7,7 +7,11 @@
 <title>Spider-Man Drawing ❤️</title>
 
 <style>
-* { box-sizing:border-box; margin:0; padding:0; }
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
 
 body {
   background:#030a27;
@@ -65,7 +69,7 @@ h1 {
   z-index:2;
   width:min(94%,450px);
   height:490px;
-  background:white;
+  background:#ffffff;
   border:5px solid #c9e4ff;
   border-radius:15px;
   box-shadow:0 0 25px #388cff,0 0 50px #174caa;
@@ -78,6 +82,12 @@ h1 {
 svg {
   width:100%;
   height:100%;
+}
+
+/* KEEP DRAWING COMPLETELY HIDDEN INITIALLY */
+
+#outlines {
+  visibility:hidden;
 }
 
 .fills {
@@ -95,7 +105,7 @@ svg {
 
 .outlines {
   fill:none;
-  stroke:#111;
+  stroke:#111111;
   stroke-width:5;
   stroke-linecap:round;
   stroke-linejoin:round;
@@ -118,6 +128,10 @@ svg {
   letter-spacing:2px;
   cursor:pointer;
   box-shadow:0 0 20px #ff315d;
+}
+
+.start-button:hover {
+  transform:scale(1.05);
 }
 
 .start-button:disabled {
@@ -152,30 +166,36 @@ svg {
 
 <body>
 
-<div class="page" id="page">
+<div class="page">
 
 <div id="stars"></div>
 
 <h1>SPIDER-MAN</h1>
-<p class="subtitle">✨ A LITTLE SUPERHERO MAGIC ✨</p>
+
+<p class="subtitle">
+✨ A LITTLE SUPERHERO MAGIC ✨
+</p>
+
+<!-- WHITE BLANK DRAWING BOX -->
 
 <div class="canvas">
 
-<svg id="drawing" viewBox="0 0 500 550"
+<svg id="drawing"
+viewBox="0 0 500 550"
 xmlns="http://www.w3.org/2000/svg">
 
 <!-- COLOUR LAYER -->
 
 <g class="fills" id="fills">
 
-<!-- HEAD -->
+<!-- RED HEAD -->
 <ellipse cx="250" cy="145" rx="137" ry="142"
 fill="#ed1734"/>
 
 <path d="M125 90 Q155 20 230 12 Q185 42 155 105Z"
 fill="#ff8799"/>
 
-<!-- EYES -->
+<!-- WHITE EYES -->
 <path d="M125 150 Q143 88 204 112
 Q246 140 210 220 Q155 243 125 150Z"
 fill="white"/>
@@ -248,7 +268,7 @@ Q420 470 370 490 Q330 510 280 455
 L250 415Z"
 fill="#0873df"/>
 
-<!-- RED BOOTS -->
+<!-- RED SHOES -->
 <path d="M125 470 Q95 480 105 510
 L175 520 Q205 520 190 490 L160 465Z"
 fill="#ed1734"/>
@@ -259,18 +279,18 @@ fill="#ed1734"/>
 
 </g>
 
-<!-- BLACK OUTLINES -->
+<!-- BLACK OUTLINE DRAWING -->
 
 <g class="outlines" id="outlines">
 
-<!-- HEAD OUTLINE -->
+<!-- HEAD -->
 <path d="M250 5
 C325 5 390 65 390 145
 C390 225 330 287 250 287
 C170 287 110 225 110 145
 C110 65 175 5 250 5Z"/>
 
-<!-- HEAD WEB: CLEAN SEPARATE LINES -->
+<!-- CLEAN WEB PATTERN -->
 <g>
 
 <path d="M250 7 L250 87"/>
@@ -289,30 +309,26 @@ Q310 85 345 35"/>
 
 </g>
 
-<!-- EYES: DRAWN ON TOP OF WEB LINES -->
+<!-- EYES -->
 <g>
 
-<path fill="white"
-d="M125 150 Q143 88 204 112
+<path d="M125 150 Q143 88 204 112
 Q246 140 210 220 Q155 243 125 150Z"/>
 
-<path fill="white"
-d="M375 150 Q357 88 296 112
+<path d="M375 150 Q357 88 296 112
 Q254 140 290 220 Q345 243 375 150Z"/>
 
 </g>
 
-<!-- BODY OUTLINE -->
+<!-- BODY -->
 <path d="M180 270 Q250 245 320 270
 L350 390 Q250 430 150 390Z"/>
 
-<!-- BODY DETAILS: NO CROSSING LINES -->
-<g>
+<!-- CLEAN BODY DETAILS -->
 <path d="M180 295 Q205 305 225 315"/>
 <path d="M320 295 Q295 305 275 315"/>
-</g>
 
-<!-- SPIDER SYMBOL -->
+<!-- SPIDER LOGO -->
 <path d="M250 305
 Q240 290 230 305
 L220 320 L240 320
@@ -320,23 +336,17 @@ L250 340 L260 320
 L280 320 L270 305
 Q260 290 250 305Z"/>
 
-<!-- ARMS -->
-<g>
-
+<!-- LEFT ARM -->
 <path d="M180 285 Q140 270 105 315
 L62 345 L42 360 L57 382
 Q105 390 180 350Z"/>
 
+<!-- RIGHT ARM -->
 <path d="M320 285 Q360 270 395 315
 L438 345 L458 360 L443 382
 Q395 390 320 350Z"/>
 
-</g>
-
-<!-- HANDS AND FINGERS -->
-<g>
-
-<!-- LEFT -->
+<!-- LEFT HAND -->
 <path d="M50 356 L15 345 Q0 340 8 365
 L15 385 Q35 400 65 380Z"/>
 
@@ -348,7 +358,7 @@ Q48 431 70 390Z"/>
 
 <path d="M18 360 L45 370 L60 355"/>
 
-<!-- RIGHT -->
+<!-- RIGHT HAND -->
 <path d="M450 356 L485 345 Q500 340 492 365
 L485 385 Q465 400 435 380Z"/>
 
@@ -360,11 +370,7 @@ Q452 431 430 390Z"/>
 
 <path d="M482 360 L455 370 L440 355"/>
 
-</g>
-
-<!-- CROUCHED LEGS -->
-<g>
-
+<!-- LEGS -->
 <path d="M185 385 Q130 360 105 420
 Q80 470 130 490 Q170 510 220 455
 L250 415Z"/>
@@ -373,11 +379,7 @@ L250 415Z"/>
 Q420 470 370 490 Q330 510 280 455
 L250 415Z"/>
 
-</g>
-
-<!-- BOOTS -->
-<g>
-
+<!-- SHOES -->
 <path d="M125 470 Q95 480 105 510
 L175 520 Q205 520 190 490 L160 465Z"/>
 
@@ -386,12 +388,12 @@ L325 520 Q295 520 310 490 L340 465Z"/>
 
 </g>
 
-</g>
 </svg>
 
 </div>
 
-<!-- START BUTTON -->
+<!-- START BUTTON OUTSIDE WHITE BOX -->
+
 <button class="start-button" id="startButton">
 ▶ START DRAWING
 </button>
@@ -408,19 +410,24 @@ PRESS START TO DRAW SPIDER-MAN ✨
 
 <script>
 
-/* STARS */
+/* BACKGROUND STARS */
 
 const stars=document.getElementById("stars");
 
 for(let i=0;i<85;i++){
+
   const s=document.createElement("span");
+
   s.className="star";
   s.textContent=Math.random()>.5?"✦":"✧";
+
   s.style.left=Math.random()*100+"%";
   s.style.top=Math.random()*100+"%";
   s.style.fontSize=(8+Math.random()*16)+"px";
   s.style.animationDelay=Math.random()*3+"s";
+
   stars.appendChild(s);
+
 }
 
 /* DRAWING ANIMATION */
@@ -428,6 +435,7 @@ for(let i=0;i<85;i++){
 const button=document.getElementById("startButton");
 const status=document.getElementById("status");
 const outlines=document.querySelectorAll("#outlines path");
+const outlineGroup=document.getElementById("outlines");
 const fills=document.getElementById("fills");
 
 let timers=[];
@@ -444,14 +452,21 @@ function resetDrawing(){
 
   fills.classList.remove("show");
 
+  outlineGroup.style.visibility="hidden";
+
   outlines.forEach(path=>{
+
     path.style.strokeDasharray="";
     path.style.strokeDashoffset="";
     path.style.fill="none";
+
   });
 
   void document.body.offsetWidth;
+
 }
+
+/* START BUTTON */
 
 button.addEventListener("click",()=>{
 
@@ -460,43 +475,58 @@ button.addEventListener("click",()=>{
   resetDrawing();
 
   running=true;
+
   button.disabled=true;
   button.textContent="⏳ DRAWING...";
+
   status.textContent="STEP 1: DRAWING BLACK OUTLINES 🖤";
 
+  /* SHOW DRAWING ONLY AFTER CLICK */
+
+  outlineGroup.style.visibility="visible";
+
   const paths=Array.from(outlines);
+
   const lengths=paths.map(p=>p.getTotalLength());
+
   const total=lengths.reduce((a,b)=>a+b,0);
 
   let elapsed=0;
 
+  /* DRAW EACH LINE ONE BY ONE */
+
   paths.forEach((path,index)=>{
 
     const length=lengths[index];
+
     const duration=(length/total)*45000;
 
     path.style.strokeDasharray=length;
     path.style.strokeDashoffset=length;
 
     const animation=path.animate(
+
       [
         {strokeDashoffset:length},
         {strokeDashoffset:0}
       ],
+
       {
         duration:duration,
         delay:elapsed,
         fill:"forwards",
         easing:"linear"
       }
+
     );
 
     animations.push(animation);
+
     elapsed+=duration;
 
   });
 
-  /* COLOURS AFTER OUTLINE */
+  /* COLOUR ONLY AFTER BLACK DRAWING */
 
   timers.push(setTimeout(()=>{
 
@@ -506,13 +536,15 @@ button.addEventListener("click",()=>{
 
   },45000));
 
-  /* FINISH */
+  /* FINISH AFTER 55 SECONDS */
 
   timers.push(setTimeout(()=>{
 
     running=false;
+
     button.disabled=false;
     button.textContent="↻ DRAW AGAIN";
+
     status.textContent="SPIDER-MAN IS READY! ❤️🕷️";
 
   },55000));
