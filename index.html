@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Spider-Man Drawing</title>
+<title>My Cute Spider-Man</title>
 
 <style>
 *{box-sizing:border-box}
@@ -12,241 +12,273 @@
 body{
     margin:0;
     min-height:100vh;
-    background:radial-gradient(circle at center,#263b60,#101a30 65%,#080e1b);
-    color:white;
+    background:linear-gradient(145deg,#fff0f3,#e7efff 55%,#f8eaff);
     font-family:Arial,sans-serif;
     text-align:center;
+    color:#26324a;
 }
 
-.container{
-    max-width:750px;
+main{
+    max-width:760px;
     margin:auto;
-    padding:30px 15px;
+    padding:25px 14px 35px;
 }
 
 h1{
-    color:#ff344b;
-    font-size:clamp(38px,8vw,70px);
-    letter-spacing:5px;
-    margin:5px 0;
-    text-shadow:0 0 22px #ff304b88;
+    color:#ed3450;
+    font-size:clamp(34px,8vw,65px);
+    letter-spacing:3px;
+    margin:8px 0;
+    text-shadow:2px 3px 0 white;
 }
 
 .subtitle{
-    color:#bdcbe0;
+    color:#65718d;
     font-size:12px;
-    letter-spacing:4px;
-    margin:12px 0 25px;
+    letter-spacing:3px;
+    margin:10px 0 24px;
 }
 
-.canvas{
-    max-width:480px;
+.stage{
+    width:min(100%,520px);
     margin:auto;
-    padding:15px;
-    border-radius:25px;
-    background:linear-gradient(145deg,#1a2b49,#101a2d);
-    border:1px solid #405473;
-    box-shadow:0 20px 60px #0008;
+    padding:12px;
+    border-radius:28px;
+    background:#fffdfb;
+    border:3px solid white;
+    box-shadow:0 12px 40px #7483aa33;
 }
 
 svg{
-    display:block;
     width:100%;
-    height:auto;
-}
-
-.colours{
-    opacity:0;
+    display:block;
 }
 
 .draw{
-    fill:none;
-    stroke:white;
-    stroke-width:3.5;
+    fill-opacity:0;
+    stroke:#171923;
+    stroke-width:5;
     stroke-linecap:round;
     stroke-linejoin:round;
-    stroke-opacity:0;
+}
+
+.web{
+    stroke-width:3.5;
 }
 
 button{
-    margin-top:25px;
-    padding:16px 38px;
+    margin-top:23px;
     border:0;
     border-radius:40px;
-    background:#f02d45;
+    padding:16px 38px;
+    background:#ed3450;
     color:white;
-    font-size:14px;
     font-weight:bold;
+    font-size:14px;
     letter-spacing:2px;
     cursor:pointer;
-    box-shadow:0 5px 25px #f02d4566;
+    box-shadow:0 6px 18px #ed345044;
 }
 
 button:hover{transform:scale(1.05)}
 
-.progress-area{
-    max-width:400px;
-    margin:25px auto;
+.progress{
+    max-width:380px;
+    margin:22px auto;
 }
 
 .info{
     display:flex;
     justify-content:space-between;
-    color:#c0cee2;
+    color:#69758e;
     font-size:11px;
-    letter-spacing:1px;
     margin-bottom:8px;
+    letter-spacing:1px;
 }
 
 .track{
-    height:5px;
-    background:#34435b;
-    border-radius:10px;
+    height:7px;
+    background:#e5e9f2;
+    border-radius:20px;
     overflow:hidden;
 }
 
 .bar{
     height:100%;
     width:0;
-    background:#ff354b;
+    background:#ed3450;
+    border-radius:20px;
 }
 
 .footer{
-    color:#899bb5;
-    font-size:10px;
-    letter-spacing:3px;
-    margin-top:30px;
+    font-size:11px;
+    color:#8993a8;
+    letter-spacing:2px;
+    margin-top:25px;
 }
 </style>
 </head>
 
 <body>
-<div class="container">
+<main>
 
 <h1>SPIDER-MAN</h1>
-<p class="subtitle">A LITTLE SUPERHERO COMES TO LIFE</p>
+<p class="subtitle">A TINY CUTE SUPERHERO 🕷️</p>
 
-<div class="canvas">
+<div class="stage">
 
-<svg id="art" viewBox="0 0 400 470" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 500 680" xmlns="http://www.w3.org/2000/svg">
 
-<!-- COLOURS -->
-<g class="colours" id="colours">
+<!-- Every drawing piece starts invisible -->
 
-    <!-- Head -->
-    <path fill="#e92f43"
-    d="M200 30 C143 30 108 68 108 133
-    C108 204 147 247 200 260
-    C253 247 292 204 292 133
-    C292 68 257 30 200 30Z"/>
+<g id="piece1">
+    <!-- Hanging web -->
+    <path class="draw web" fill="none"
+    d="M250 8 L250 105 Q250 120 235 130"/>
 
-    <!-- Neck -->
-    <path fill="#b91e35"
-    d="M176 235 L224 235 L231 276 L169 276Z"/>
+    <path class="draw web" fill="none"
+    d="M250 35 L210 65 M250 35 L290 65
+    M250 65 L190 100 M250 65 L310 100
+    M210 65 L290 65"/>
 
-    <!-- Body -->
-    <path fill="#1764bd"
-    d="M168 267 Q140 267 112 291
-    L76 324 L48 405 L105 424
-    L143 355 L144 440
-    L256 440 L257 355
-    L295 424 L352 405 L324 324
-    L288 291 Q260 267 232 267Z"/>
-
-    <!-- Red shoulders -->
-    <path fill="#ed3044"
-    d="M168 267 L112 291 L76 324
-    L137 345 L180 295Z"/>
-
-    <path fill="#ed3044"
-    d="M232 267 L288 291 L324 324
-    L263 345 L220 295Z"/>
-
-    <!-- Gloves -->
-    <path fill="#e92f43"
-    d="M48 405 L105 424 L100 451
-    Q67 456 40 430Z"/>
-
-    <path fill="#e92f43"
-    d="M352 405 L295 424 L300 451
-    Q333 456 360 430Z"/>
-
-    <!-- Boots -->
-    <path fill="#e92f43"
-    d="M144 410 L200 410 L200 440 L144 440Z"/>
-
-    <path fill="#e92f43"
-    d="M200 410 L256 410 L256 440 L200 440Z"/>
-
-    <!-- Eyes -->
-    <path fill="#fff"
-    d="M126 137 Q155 100 190 136
-    L173 187 Q141 183 126 137Z"/>
-
-    <path fill="#fff"
-    d="M210 136 Q245 100 274 137
-    Q259 183 227 187Z"/>
-
-    <!-- Spider chest emblem -->
-    <path fill="#111827"
-    d="M200 312 C182 312 183 341 200 357
-    C217 341 218 312 200 312Z"/>
-
+    <!-- Web attachment loop -->
+    <path class="draw web" fill="none"
+    d="M220 130 Q235 110 250 130 Q265 110 280 130"/>
 </g>
 
-<!-- DRAWING LINES -->
-<g id="drawing">
+<g id="piece2">
+    <!-- Upside down legs -->
+    <path class="draw" fill="#2778d8"
+    d="M220 270 Q190 235 180 200
+    Q166 175 145 180
+    Q125 187 140 210
+    L173 285 Q185 315 218 320Z"/>
 
-<!-- Head outline -->
-<path class="draw" d="M200 30 C143 30 108 68 108 133 C108 204 147 247 200 260 C253 247 292 204 292 133 C292 68 257 30 200 30Z"/>
+    <path class="draw" fill="#2778d8"
+    d="M280 270 Q310 235 320 200
+    Q334 175 355 180
+    Q375 187 360 210
+    L327 285 Q315 315 282 320Z"/>
 
-<!-- Eyes -->
-<path class="draw" d="M126 137 Q155 100 190 136 L173 187 Q141 183 126 137Z"/>
-<path class="draw" d="M210 136 Q245 100 274 137 Q259 183 227 187Z"/>
+    <!-- Red boots -->
+    <path class="draw" fill="#ed354b"
+    d="M145 180 Q125 160 135 135
+    Q150 120 173 145
+    L188 185 Q170 205 145 180Z"/>
 
-<!-- Head web -->
-<path class="draw" d="M200 32 L200 255"/>
-<path class="draw" d="M110 130 Q200 155 290 130"/>
-<path class="draw" d="M116 85 Q200 112 284 85"/>
-<path class="draw" d="M125 190 Q200 220 275 190"/>
-<path class="draw" d="M200 130 L125 65"/>
-<path class="draw" d="M200 130 L275 65"/>
-<path class="draw" d="M200 130 L110 105"/>
-<path class="draw" d="M200 130 L290 105"/>
-
-<!-- Neck and body outline -->
-<path class="draw" d="M176 235 L169 276 Q140 267 112 291 L76 324 L48 405 L105 424 L143 355 L144 440 L256 440 L257 355 L295 424 L352 405 L324 324 L288 291 Q260 267 231 276 L224 235"/>
-
-<!-- Shoulders -->
-<path class="draw" d="M112 291 L180 295 L168 267"/>
-<path class="draw" d="M288 291 L220 295 L232 267"/>
-
-<!-- Body web -->
-<path class="draw" d="M200 280 L200 438"/>
-<path class="draw" d="M83 330 Q200 365 317 330"/>
-<path class="draw" d="M65 385 Q200 420 335 385"/>
-<path class="draw" d="M144 355 L257 355"/>
-<path class="draw" d="M112 291 L200 315 L288 291"/>
-
-<!-- Spider emblem -->
-<path class="draw" d="M200 312 C182 312 183 341 200 357 C217 341 218 312 200 312Z"/>
-<path class="draw" d="M190 322 L174 307 L168 295 M210 322 L226 307 L232 295"/>
-<path class="draw" d="M186 338 L166 339 L153 351 M214 338 L234 339 L247 351"/>
-<path class="draw" d="M193 350 L182 365 M207 350 L218 365"/>
-
-<!-- Gloves and boots -->
-<path class="draw" d="M48 405 L105 424 L100 451 Q67 456 40 430Z"/>
-<path class="draw" d="M352 405 L295 424 L300 451 Q333 456 360 430Z"/>
-<path class="draw" d="M144 410 L200 410 L200 440 L144 440Z"/>
-<path class="draw" d="M200 410 L256 410 L256 440 L200 440Z"/>
-
+    <path class="draw" fill="#ed354b"
+    d="M355 180 Q375 160 365 135
+    Q350 120 327 145
+    L312 185 Q330 205 355 180Z"/>
 </g>
+
+<g id="piece3">
+    <!-- Small blue body -->
+    <path class="draw" fill="#2876d5"
+    d="M195 285 Q250 260 305 285
+    L325 375 Q320 415 280 430
+    L220 430 Q180 415 175 375Z"/>
+
+    <!-- Red chest section -->
+    <path class="draw" fill="#ed354b"
+    d="M195 285 Q250 260 305 285
+    L290 340 Q250 360 210 340Z"/>
+
+    <!-- Spider logo -->
+    <path class="draw" fill="#171923"
+    d="M250 300 Q230 320 250 344
+    Q270 320 250 300Z"/>
+
+    <path class="draw" fill="none"
+    d="M240 312 L220 300 M260 312 L280 300
+    M239 324 L215 330 M261 324 L285 330
+    M244 339 L232 352 M256 339 L268 352"/>
+</g>
+
+<g id="piece4">
+    <!-- Tiny arms -->
+    <path class="draw" fill="#2876d5"
+    d="M184 305 Q145 300 125 340
+    L105 390 Q100 410 120 414
+    Q137 416 145 395 L190 350Z"/>
+
+    <path class="draw" fill="#2876d5"
+    d="M316 305 Q355 300 375 340
+    L395 390 Q400 410 380 414
+    Q363 416 355 395 L310 350Z"/>
+
+    <!-- Cute red gloves -->
+    <path class="draw" fill="#ed354b"
+    d="M105 390 Q82 385 82 410
+    Q82 432 108 430 L125 414Z"/>
+
+    <path class="draw" fill="#ed354b"
+    d="M395 390 Q418 385 418 410
+    Q418 432 392 430 L375 414Z"/>
+</g>
+
+<g id="piece5">
+    <!-- BIG ROUND HEAD -->
+    <path class="draw" fill="#ed354b"
+    d="M250 385
+    C155 385 105 450 110 535
+    C115 615 175 650 250 650
+    C325 650 385 615 390 535
+    C395 450 345 385 250 385Z"/>
+</g>
+
+<g id="piece6">
+    <!-- Large white eyes, positioned for upside-down face -->
+    <path class="draw" fill="white"
+    d="M145 535 Q150 470 215 480
+    Q238 510 207 560
+    Q165 575 145 535Z"/>
+
+    <path class="draw" fill="white"
+    d="M355 535 Q350 470 285 480
+    Q262 510 293 560
+    Q335 575 355 535Z"/>
+</g>
+
+<g id="piece7">
+    <!-- Cute smile -->
+    <path class="draw" fill="none"
+    d="M205 435 Q250 465 295 435"/>
+
+    <!-- Little cheek marks -->
+    <path class="draw" fill="none"
+    d="M125 485 Q140 475 150 485
+    M350 485 Q360 475 375 485"/>
+</g>
+
+<g id="piece8">
+    <!-- Web pattern on head -->
+    <path class="draw" fill="none"
+    d="M250 390 L250 650
+    M115 510 Q250 540 385 510
+    M125 455 Q250 490 375 455
+    M145 590 Q250 615 355 590
+    M250 455 L165 400
+    M250 455 L335 400
+    M250 510 L125 550
+    M250 510 L375 550"/>
+
+    <!-- Little sparkle details -->
+    <path class="draw" fill="none"
+    d="M80 235 L86 250 L101 256 L86 262 L80 278
+    L74 262 L59 256 L74 250Z"/>
+
+    <path class="draw" fill="none"
+    d="M420 245 L425 257 L437 262 L425 267 L420 280
+    L415 267 L403 262 L415 257Z"/>
+</g>
+
 </svg>
 </div>
 
-<button onclick="startDrawing()">▶ START DRAWING</button>
+<button onclick="startDrawing()">♥ START DRAWING</button>
 
-<div class="progress-area">
+<div class="progress">
     <div class="info">
         <span id="status">READY TO DRAW</span>
         <span id="percent">0%</span>
@@ -256,37 +288,33 @@ button:hover{transform:scale(1.05)}
     </div>
 </div>
 
-<div class="footer">WITH GREAT POWER COMES GREAT RESPONSIBILITY</div>
+<div class="footer">YOUR FRIENDLY NEIGHBOURHOOD SPIDER-MAN</div>
 
-</div>
+</main>
 
 <script>
-const paths = [...document.querySelectorAll(".draw")];
-const colours = document.getElementById("colours");
+const pieces = [...document.querySelectorAll("svg > g[id^='piece']")];
 
 let animations = [];
-let colourAnimation = null;
 let timer = null;
 let startTime = 0;
 
 const TOTAL = 55000;
+const GAP = 1000;
 
-function reset(){
-
+function resetDrawing(){
     clearInterval(timer);
 
     animations.forEach(a => a.cancel());
     animations = [];
 
-    if(colourAnimation) colourAnimation.cancel();
-
-    paths.forEach(path => {
-        path.style.strokeOpacity = "0";
-        path.style.strokeDasharray = "";
-        path.style.strokeDashoffset = "";
+    pieces.forEach(piece => {
+        piece.querySelectorAll(".draw").forEach(path => {
+            path.style.strokeDasharray = "";
+            path.style.strokeDashoffset = "";
+            path.style.fillOpacity = "0";
+        });
     });
-
-    colours.style.opacity = "0";
 
     document.getElementById("bar").style.width = "0%";
     document.getElementById("percent").textContent = "0%";
@@ -294,82 +322,68 @@ function reset(){
 }
 
 function startDrawing(){
+    resetDrawing();
 
-    reset();
+    const pieceDuration =
+        (TOTAL - GAP * (pieces.length - 1)) / pieces.length;
 
-    const gap = 1000;
-    const count = paths.length;
-    const duration = (TOTAL - gap * (count - 1)) / count;
+    pieces.forEach((piece,index) => {
 
-    paths.forEach((path,index)=>{
+        const paths = [...piece.querySelectorAll(".draw")];
 
-        const length = path.getTotalLength();
+        paths.forEach(path => {
+            const length = path.getTotalLength();
 
-        path.style.strokeOpacity = "1";
-        path.style.strokeDasharray = length;
-        path.style.strokeDashoffset = length;
+            path.style.strokeDasharray = length;
+            path.style.strokeDashoffset = length;
 
-        const animation = path.animate(
-            [
-                {strokeDashoffset:length},
-                {strokeDashoffset:0}
-            ],
-            {
-                duration:duration,
-                delay:index*(duration+gap),
-                easing:"ease-in-out",
-                fill:"forwards"
-            }
-        );
+            const delay = index * (pieceDuration + GAP);
 
-        animation.pause();
-        animations.push(animation);
+            const lineAnimation = path.animate(
+                [
+                    {strokeDashoffset:length,fillOpacity:0},
+                    {strokeDashoffset:0,fillOpacity:1}
+                ],
+                {
+                    duration:pieceDuration,
+                    delay:delay,
+                    easing:"ease-in-out",
+                    fill:"forwards"
+                }
+            );
+
+            animations.push(lineAnimation);
+        });
     });
 
-    // Colours gradually appear while the drawing is being made.
-    colourAnimation = colours.animate(
-        [{opacity:0},{opacity:1}],
-        {
-            duration:TOTAL,
-            easing:"linear",
-            fill:"forwards"
-        }
-    );
-
-    colourAnimation.pause();
-
-    animations.forEach(a=>a.play());
-    colourAnimation.play();
-
     startTime = Date.now();
+    document.getElementById("status").textContent =
+        "DRAWING & COLOURING...";
 
-    document.getElementById("status").textContent = "DRAWING & COLOURING...";
-
-    timer = setInterval(()=>{
-
+    timer = setInterval(() => {
         const elapsed = Math.min(Date.now()-startTime,TOTAL);
         const percent = elapsed/TOTAL*100;
 
-        document.getElementById("bar").style.width = percent+"%";
+        document.getElementById("bar").style.width =
+            percent+"%";
+
         document.getElementById("percent").textContent =
             Math.floor(percent)+"%";
 
         if(elapsed>=TOTAL){
-
             clearInterval(timer);
 
-            animations.forEach(a=>a.finish());
-            colourAnimation.finish();
+            animations.forEach(a => a.finish());
 
-            document.getElementById("bar").style.width="100%";
-            document.getElementById("percent").textContent="100%";
-            document.getElementById("status").textContent="SPIDER-MAN COMPLETE!";
+            document.getElementById("status").textContent =
+                "CUTEST SPIDER-MAN COMPLETE! ♥";
+
+            document.getElementById("percent").textContent = "100%";
         }
-
     },100);
 }
 
-reset();
+resetDrawing();
 </script>
 
 </body>
