@@ -3,8 +3,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Spider-Man</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spider-Man Drawing</title>
 
 <style>
 * {
@@ -14,87 +14,80 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background: #071a3d;
+  background: #06152f;
   color: white;
   font-family: Arial, sans-serif;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 18px;
+  flex-direction: column;
+  padding: 20px 12px;
 }
 
 h1 {
-  font-size: clamp(30px, 7vw, 48px);
+  font-size: clamp(32px, 8vw, 48px);
   letter-spacing: 5px;
-  margin: 5px 0 12px;
-  color: #ffffff;
-  text-shadow: 0 0 15px #2585ff;
+  margin: 8px 0 5px;
+  color: white;
+  text-shadow: 0 0 18px #397bff;
 }
 
 .subtitle {
-  color: #b9d5ff;
-  margin: 0 0 15px;
-  font-size: 14px;
-  letter-spacing: 1px;
+  color: #a9caff;
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
 }
 
-.drawing-area {
-  width: min(100%, 480px);
-  background: #0b2450;
-  border: 2px solid #244b83;
-  border-radius: 22px;
-  padding: 10px;
-  box-shadow: 0 15px 45px #020b20;
+.frame {
+  width: min(100%, 460px);
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 8px;
+  box-shadow: none;
 }
 
 svg {
-  display: block;
   width: 100%;
-  height: auto;
+  display: block;
 }
 
 button {
-  margin-top: 18px;
+  margin: 18px;
+  padding: 15px 35px;
   border: 0;
   border-radius: 30px;
-  padding: 15px 38px;
-  background: #ed263d;
+  background: #ec263f;
   color: white;
   font-size: 16px;
   font-weight: bold;
-  letter-spacing: 1.5px;
+  letter-spacing: 1px;
   cursor: pointer;
-  box-shadow: 0 5px 0 #9b1427, 0 8px 20px #0008;
+  box-shadow: 0 5px 0 #94182a;
 }
 
 button:active {
   transform: translateY(3px);
-  box-shadow: 0 2px 0 #9b1427;
+  box-shadow: 0 2px 0 #94182a;
 }
 
-#status {
-  color: #b9d5ff;
+#message {
+  color: #c5d9ff;
   font-size: 13px;
-  margin-top: 13px;
-  min-height: 18px;
-}
-
-.piece {
-  opacity: 1;
+  min-height: 20px;
 }
 
 .draw {
   fill: transparent;
   stroke: #101522;
-  stroke-width: 4.5;
+  stroke-width: 4;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
 }
 
-.line {
+.stroke {
   fill: none;
   stroke: #101522;
   stroke-width: 3;
@@ -103,242 +96,192 @@ button:active {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
 }
-
 </style>
 </head>
 
 <body>
 
 <h1>SPIDER-MAN</h1>
-<p class="subtitle">A LITTLE HERO, DRAWN WITH LOVE</p>
+<p class="subtitle">YOUR LITTLE UPSIDE-DOWN HERO</p>
 
-<div class="drawing-area">
+<div class="frame">
+<svg id="picture" viewBox="0 0 420 620"
+xmlns="http://www.w3.org/2000/svg">
 
-<svg id="art" viewBox="0 0 500 650"
-     xmlns="http://www.w3.org/2000/svg">
-
-<!-- 1. WEB -->
-<g class="piece">
-  <path class="line" pathLength="1" d="M250 0 V105"/>
-  <path class="line" pathLength="1" d="M250 20 Q220 30 210 58"/>
-  <path class="line" pathLength="1" d="M250 20 Q280 30 290 58"/>
-  <path class="line" pathLength="1" d="M210 58 Q250 72 290 58"/>
-  <path class="line" pathLength="1" d="M220 35 Q250 47 280 35"/>
-  <path class="line" pathLength="1" d="M230 12 Q250 22 270 12"/>
+<!-- WEB -->
+<g class="stage">
+  <path class="stroke" pathLength="1" d="M210 0 V80"/>
+  <path class="stroke" pathLength="1" d="M210 12 Q185 25 180 48"/>
+  <path class="stroke" pathLength="1" d="M210 12 Q235 25 240 48"/>
+  <path class="stroke" pathLength="1" d="M180 48 Q210 62 240 48"/>
+  <path class="stroke" pathLength="1" d="M190 28 Q210 40 230 28"/>
 </g>
 
-<!-- 2. SHOES AND LEGS -->
-<g class="piece">
-  <path class="draw" pathLength="1"
-    fill="#e92840"
-    d="M210 105 Q190 90 177 103 L165 133
-       Q160 148 176 153 L212 149
-       Q226 143 220 127 Z"/>
+<!-- LEGS AND BOOTS -->
+<g class="stage">
+  <path class="draw" pathLength="1" fill="#2466ce"
+  d="M174 96 Q158 112 166 157 L185 192
+  Q199 202 210 186 L202 133 L205 98Z"/>
 
-  <path class="draw" pathLength="1"
-    fill="#e92840"
-    d="M290 105 Q310 90 323 103 L335 133
-       Q340 148 324 153 L288 149
-       Q274 143 280 127 Z"/>
+  <path class="draw" pathLength="1" fill="#2466ce"
+  d="M246 98 L244 133 L236 186
+  Q247 202 261 192 L280 157
+  Q288 112 272 96Z"/>
 
-  <path class="draw" pathLength="1"
-    fill="#2468d9"
-    d="M210 143 Q205 177 218 218
-       L238 232 L260 232 L282 218
-       Q295 177 290 143
-       L270 135 L230 135 Z"/>
+  <path class="draw" pathLength="1" fill="#e82c43"
+  d="M166 153 Q148 151 143 173
+  Q139 192 157 199 L190 193
+  Q199 184 185 168Z"/>
 
-  <path class="line" pathLength="1"
-    d="M225 153 Q250 166 275 153"/>
+  <path class="draw" pathLength="1" fill="#e82c43"
+  d="M254 168 Q241 184 250 193
+  L283 199 Q301 192 297 173
+  Q292 151 274 153Z"/>
 </g>
 
-<!-- 3. BODY -->
-<g class="piece">
-  <path class="draw" pathLength="1"
-    fill="#e92840"
-    d="M218 210 Q250 195 282 210
-       L298 276 Q250 299 202 276 Z"/>
+<!-- BODY -->
+<g class="stage">
+  <path class="draw" pathLength="1" fill="#2466ce"
+  d="M177 202 Q210 184 243 202
+  L253 270 Q210 290 167 270Z"/>
 
-  <path class="draw" pathLength="1"
-    fill="#2468d9"
-    d="M218 213 Q195 218 185 247
-       L202 265 L222 250 Z"/>
+  <path class="draw" pathLength="1" fill="#e82c43"
+  d="M177 202 Q210 190 243 202
+  L236 231 Q210 243 184 231Z"/>
 
-  <path class="draw" pathLength="1"
-    fill="#2468d9"
-    d="M282 213 Q305 218 315 247
-       L298 265 L278 250 Z"/>
-
-  <path class="draw" pathLength="1"
-    fill="#ffffff"
-    d="M239 232 Q250 220 261 232
-       L250 252 Z"/>
-
-  <path class="line" pathLength="1"
-    d="M250 252 L250 263"/>
+  <path class="draw" pathLength="1" fill="#fff"
+  d="M201 246 L210 237 L219 246 L210 256Z"/>
 </g>
 
-<!-- 4. ARMS -->
-<g class="piece">
-  <path class="draw" pathLength="1"
-    fill="#e92840"
-    d="M190 236 Q166 244 151 269
-       L130 292 Q119 306 130 315
-       Q143 323 154 308
-       L180 284 Q202 266 210 252 Z"/>
+<!-- ARMS -->
+<g class="stage">
+  <path class="draw" pathLength="1" fill="#2466ce"
+  d="M173 215 Q150 221 139 249
+  L119 275 Q112 288 124 296
+  Q136 302 145 286 L171 259
+  L191 238Z"/>
 
-  <path class="draw" pathLength="1"
-    fill="#e92840"
-    d="M310 236 Q334 244 349 269
-       L370 292 Q381 306 370 315
-       Q357 323 346 308
-       L320 284 Q298 266 290 252 Z"/>
+  <path class="draw" pathLength="1" fill="#2466ce"
+  d="M247 215 Q270 221 281 249
+  L301 275 Q308 288 296 296
+  Q284 302 275 286 L249 259
+  L229 238Z"/>
 
-  <path class="draw" pathLength="1"
-    fill="#2468d9"
-    d="M126 296 Q111 290 105 306
-       Q101 323 119 331
-       Q137 337 145 319 Z"/>
+  <path class="draw" pathLength="1" fill="#e82c43"
+  d="M119 275 Q103 270 98 287
+  Q96 302 113 309 Q130 313 137 294Z"/>
 
-  <path class="draw" pathLength="1"
-    fill="#2468d9"
-    d="M374 296 Q389 290 395 306
-       Q399 323 381 331
-       Q363 337 355 319 Z"/>
+  <path class="draw" pathLength="1" fill="#e82c43"
+  d="M301 275 Q317 270 322 287
+  Q324 302 307 309 Q290 313 283 294Z"/>
 </g>
 
-<!-- 5. BIG HEAD -->
-<g class="piece">
-  <path class="draw" pathLength="1"
-    fill="#e92840"
-    d="M250 295
-       C171 295 119 355 119 439
-       C119 520 171 578 250 578
-       C329 578 381 520 381 439
-       C381 355 329 295 250 295 Z"/>
+<!-- BIG HEAD -->
+<g class="stage">
+  <path class="draw" pathLength="1" fill="#ed293f"
+  d="M210 277
+  C130 277 77 337 77 426
+  C77 516 130 573 210 573
+  C290 573 343 516 343 426
+  C343 337 290 277 210 277Z"/>
 </g>
 
-<!-- 6. EYES -->
-<g class="piece">
-  <path class="draw" pathLength="1"
-    fill="#ffffff"
-    d="M151 421
-       Q174 367 226 379
-       Q239 407 211 439
-       Q177 462 151 421 Z"/>
+<!-- EYES -->
+<g class="stage">
+  <path class="draw" pathLength="1" fill="white"
+  d="M105 414 Q125 350 190 366
+  Q202 405 169 440
+  Q128 458 105 414Z"/>
 
-  <path class="draw" pathLength="1"
-    fill="#ffffff"
-    d="M349 421
-       Q326 367 274 379
-       Q261 407 289 439
-       Q323 462 349 421 Z"/>
+  <path class="draw" pathLength="1" fill="white"
+  d="M315 414 Q295 350 230 366
+  Q218 405 251 440
+  Q292 458 315 414Z"/>
 </g>
 
-<!-- 7. CUTE SMILE AND CHEEKS -->
-<g class="piece">
-  <path class="line" pathLength="1"
-    d="M218 475 Q250 501 282 475"
-    style="stroke-width:5"/>
+<!-- SMILE AND CHEEKS -->
+<g class="stage">
+  <path class="stroke" pathLength="1"
+  d="M181 475 Q210 496 239 475"
+  style="stroke-width:5"/>
 
-  <path class="line" pathLength="1"
-    d="M145 463 Q160 454 175 463"/>
+  <path class="stroke" pathLength="1"
+  d="M133 472 Q148 464 161 472"/>
 
-  <path class="line" pathLength="1"
-    d="M325 463 Q340 454 355 463"/>
+  <path class="stroke" pathLength="1"
+  d="M259 472 Q272 464 287 472"/>
 
-  <path class="draw" pathLength="1"
-    fill="#ff8294"
-    d="M155 477 Q169 466 183 477
-       Q169 491 155 477 Z"/>
+  <path class="draw" pathLength="1" fill="#ff879b"
+  d="M137 482 Q150 474 163 482
+  Q150 493 137 482Z"/>
 
-  <path class="draw" pathLength="1"
-    fill="#ff8294"
-    d="M317 477 Q331 466 345 477
-       Q331 491 317 477 Z"/>
+  <path class="draw" pathLength="1" fill="#ff879b"
+  d="M257 482 Q270 474 283 482
+  Q270 493 257 482Z"/>
 </g>
 
-<!-- 8. SPIDER WEB ON HEAD -->
-<g class="piece">
-  <path class="line" pathLength="1" d="M250 298 V575"/>
-  <path class="line" pathLength="1" d="M120 439 H380"/>
-  <path class="line" pathLength="1" d="M155 347 L345 531"/>
-  <path class="line" pathLength="1" d="M345 347 L155 531"/>
-
-  <path class="line" pathLength="1" d="M190 310 Q250 355 310 310"/>
-  <path class="line" pathLength="1" d="M145 385 Q250 420 355 385"/>
-  <path class="line" pathLength="1" d="M145 493 Q250 458 355 493"/>
-  <path class="line" pathLength="1" d="M190 552 Q250 507 310 552"/>
+<!-- HEAD WEB PATTERN -->
+<g class="stage">
+  <path class="stroke" pathLength="1" d="M210 280 V350"/>
+  <path class="stroke" pathLength="1" d="M210 510 V570"/>
+  <path class="stroke" pathLength="1" d="M80 426 H105"/>
+  <path class="stroke" pathLength="1" d="M315 426 H340"/>
+  <path class="stroke" pathLength="1" d="M111 350 Q210 390 309 350"/>
+  <path class="stroke" pathLength="1" d="M91 390 Q210 420 329 390"/>
+  <path class="stroke" pathLength="1" d="M91 462 Q210 438 329 462"/>
+  <path class="stroke" pathLength="1" d="M111 502 Q210 470 309 502"/>
+  <path class="stroke" pathLength="1" d="M145 300 Q210 345 275 300"/>
+  <path class="stroke" pathLength="1" d="M145 548 Q210 510 275 548"/>
 </g>
 
 </svg>
 </div>
 
-<button id="startButton">START DRAWING</button>
-<div id="status">Ready to draw? ✨</div>
+<button id="start">START DRAWING</button>
+<div id="message">Ready for your little hero? ✨</div>
 
 <script>
-const button = document.getElementById("startButton");
-const statusText = document.getElementById("status");
-const pieces = [...document.querySelectorAll(".piece")];
-
-const TOTAL_TIME = 55000;
-const GAP = 1000;
-const STAGE_TIME = (TOTAL_TIME - GAP * (pieces.length - 1)) / pieces.length;
+const stages = [...document.querySelectorAll(".stage")];
+const button = document.getElementById("start");
+const message = document.getElementById("message");
 
 let animations = [];
 let timer = null;
 
-function resetDrawing() {
-  animations.forEach(animation => animation.cancel());
+function reset() {
+  animations.forEach(a => a.cancel());
   animations = [];
 
   if (timer) clearInterval(timer);
 
-  document.querySelectorAll(".draw, .line").forEach(path => {
-    path.style.strokeDasharray = "1";
-    path.style.strokeDashoffset = "1";
-    path.style.fillOpacity = "0";
+  document.querySelectorAll(".draw, .stroke").forEach(p => {
+    p.style.strokeDasharray = "1";
+    p.style.strokeDashoffset = "1";
+    p.style.fillOpacity = "0";
   });
 }
 
-function startDrawing() {
-  resetDrawing();
+function start() {
+  reset();
 
-  const paths = document.querySelectorAll(".draw, .line");
-
-  paths.forEach(path => {
-    path.style.strokeDasharray = "1";
-    path.style.strokeDashoffset = "1";
-    path.style.fillOpacity = "0";
-  });
-
+  const total = 55000;
+  const gap = 1000;
+  const duration = (total - gap * (stages.length - 1)) / stages.length;
   const startTime = performance.now();
 
-  pieces.forEach((piece, index) => {
-    const delay = index * (STAGE_TIME + GAP);
+  stages.forEach((stage, i) => {
+    const delay = i * (duration + gap);
 
-    piece.querySelectorAll(".draw, .line").forEach((path, pathIndex) => {
-      const isFilled = path.classList.contains("draw");
-      const smallDelay = pathIndex * 80;
+    [...stage.querySelectorAll(".draw, .stroke")].forEach((p, j) => {
+      const filled = p.classList.contains("draw");
 
-      const animation = path.animate([
-        {
-          strokeDashoffset: 1,
-          fillOpacity: 0
-        },
-        {
-          strokeDashoffset: 0,
-          fillOpacity: 0,
-          offset: 0.72
-        },
-        {
-          strokeDashoffset: 0,
-          fillOpacity: isFilled ? 1 : 0
-        }
+      const animation = p.animate([
+        { strokeDashoffset: 1, fillOpacity: 0 },
+        { strokeDashoffset: 0, fillOpacity: 0, offset: 0.72 },
+        { strokeDashoffset: 0, fillOpacity: filled ? 1 : 0 }
       ], {
-        duration: STAGE_TIME,
-        delay: delay + smallDelay,
+        duration: duration,
+        delay: delay + j * 45,
         fill: "forwards",
         easing: "ease-in-out"
       });
@@ -347,23 +290,24 @@ function startDrawing() {
     });
   });
 
-  statusText.textContent = "Drawing your little hero...";
+  message.textContent = "Drawing and colouring... 55 seconds";
 
   timer = setInterval(() => {
-    const elapsed = performance.now() - startTime;
-    const remaining = Math.max(0, Math.ceil((TOTAL_TIME - elapsed) / 1000));
+    const left = Math.ceil(
+      (total - (performance.now() - startTime)) / 1000
+    );
 
-    if (remaining > 0) {
-      statusText.textContent = "Drawing in progress • " + remaining + "s";
-    } else {
+    if (left <= 0) {
       clearInterval(timer);
-      statusText.textContent = "Your little Spider-Man is ready! ❤️";
+      message.textContent = "Your Spider-Man is ready! ❤️";
+    } else {
+      message.textContent = "Drawing and colouring... " + left + "s";
     }
   }, 200);
 }
 
-button.addEventListener("click", startDrawing);
-resetDrawing();
+button.addEventListener("click", start);
+reset();
 </script>
 
 </body>
