@@ -93,6 +93,12 @@ svg {
   to {opacity:1}
 }
 
+/* HIDE ALL BLACK LINES INITIALLY */
+
+#outlines {
+  visibility:hidden;
+}
+
 .outlines path {
   fill:none;
   stroke:#111111;
@@ -160,7 +166,7 @@ svg {
 <svg id="drawing" viewBox="0 0 500 550"
 xmlns="http://www.w3.org/2000/svg">
 
-<!-- COLOUR LAYER: HIDDEN UNTIL OUTLINE FINISHES -->
+<!-- COLOUR LAYER -->
 
 <g class="fills" id="fills">
 
@@ -364,7 +370,7 @@ L280 395 L335 375"/>
 
 </div>
 
-<!-- ALWAYS VISIBLE BUTTON -->
+<!-- START BUTTON -->
 <button class="start-button" id="startButton">
 ▶ START DRAWING
 </button>
@@ -401,6 +407,7 @@ for(let i=0;i<85;i++){
 const button=document.getElementById("startButton");
 const status=document.getElementById("status");
 const outlines=document.querySelectorAll("#outlines path");
+const outlineGroup=document.getElementById("outlines");
 const fills=document.getElementById("fills");
 
 let timers=[];
@@ -417,9 +424,12 @@ function resetDrawing(){
 
   fills.classList.remove("show");
 
+  outlineGroup.style.visibility="hidden";
+
   outlines.forEach(path=>{
     path.style.strokeDasharray="";
     path.style.strokeDashoffset="";
+    path.style.fill="none";
   });
 
   void document.body.offsetWidth;
@@ -434,49 +444,64 @@ button.addEventListener("click",()=>{
   running=true;
   button.disabled=true;
   button.textContent="⏳ DRAWING...";
-  status.textContent="STEP 1: DRAWING BLACK OUTLINES 🖤";
+  status.textContent="GET READY... ✨";
 
-  const paths=Array.from(outlines);
-
-  const lengths=paths.map(path=>path.getTotalLength());
-  const total=lengths.reduce((a,b)=>a+b,0);
-
-  let elapsed=0;
-
-  paths.forEach((path,index)=>{
-
-    const length=lengths[index];
-    const duration=(length/total)*45000;
-
-    path.style.strokeDasharray=length;
-    path.style.strokeDashoffset=length;
-
-    const animation=path.animate(
-      [
-        {strokeDashoffset:length},
-        {strokeDashoffset:0}
-      ],
-      {
-        duration:duration,
-        delay:elapsed,
-        fill:"forwards",
-        easing:"linear"
-      }
-    );
-
-    animations.push(animation);
-    elapsed+=duration;
-
-  });
-
-  /* AFTER 45 SECONDS: FINISH OUTLINE */
+  /* FIRST ONE SECOND COMPLETELY BLANK */
 
   timers.push(setTimeout(()=>{
+
+    if(!running) return;
+
+    status.textContent="STEP 1: DRAWING BLACK OUTLINES 🖤";
+
+    outlineGroup.style.visibility="visible";
+
+    const paths=Array.from(outlines);
+    const lengths=paths.map(path=>path.getTotalLength());
+    const total=lengths.reduce((a,b)=>a+b,0);
+
+    let elapsed=0;
+
+    /* DRAW LINES ONE BY ONE */
+
+    paths.forEach((path,index)=>{
+
+      const length=lengths[index];
+      const duration=(length/total)*45000;
+
+      path.style.strokeDasharray=length;
+      path.style.strokeDashoffset=length;
+
+      const animation=path.animate(
+        [
+          {strokeDashoffset:length},
+          {strokeDashoffset:0}
+        ],
+        {
+          duration:duration,
+          delay:elapsed,
+          fill:"forwards",
+          easing:"linear"
+        }
+      );
+
+      animations.push(animation);
+      elapsed+=duration;
+
+    });
+
+  },1000));
+
+  /* COLOUR AFTER 46 SECONDS TOTAL */
+
+  timers.push(setTimeout(()=>{
+
     status.textContent="STEP 2: ADDING RED, BLUE AND WHITE COLOURS ❤️";
     fills.classList.add("show");
-  },45000));
 
-  /* AFTER 55 SECONDS: FINISHED */
+  },46000));
+
+  /* FINISH AFTER 56 SECONDS TOTAL */
 
   timers.push(setTimeout(()=>{
 
@@ -485,7 +510,7 @@ button.addEventListener("click",()=>{
     button.textContent="↻ DRAW AGAIN";
     status.textContent="SPIDER-MAN IS READY! ❤️🕷️";
 
-  },55000));
+  },56000));
 
 });
 
@@ -493,3 +518,4 @@ button.addEventListener("click",()=>{
 
 </body>
 </html>
+s
