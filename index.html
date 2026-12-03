@@ -1,0 +1,568 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spider-Man | The Drawing Experience</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 50% 45%, #24344f 0%, #101827 55%, #050912 100%);
+    font-family: Arial, sans-serif;
+    color: white;
+    overflow-x: hidden;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(2px 2px at 20% 30%, white, transparent),
+      radial-gradient(2px 2px at 70% 20%, #ff394d, transparent),
+      radial-gradient(2px 2px at 80% 75%, white, transparent),
+      radial-gradient(2px 2px at 30% 80%, #6baaff, transparent),
+      radial-gradient(2px 2px at 50% 50%, white, transparent);
+    background-size: 250px 250px;
+    opacity: .45;
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    max-width: 850px;
+    margin: auto;
+    padding: 35px 15px;
+    text-align: center;
+}
+
+.top-label {
+    font-size: 11px;
+    letter-spacing: 7px;
+    color: #9aabc5;
+    margin-bottom: 13px;
+}
+
+h1 {
+    font-size: clamp(38px, 8vw, 76px);
+    font-weight: 1000;
+    letter-spacing: 7px;
+    color: #f42b40;
+    text-shadow:
+        0 0 12px #ff263b,
+        3px 4px 0 #8d1426,
+        0 0 35px #e51e36;
+}
+
+.subtitle {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: #b5c4da;
+    margin-top: 10px;
+    margin-bottom: 25px;
+}
+
+.art-card {
+    width: min(100%, 540px);
+    margin: auto;
+    padding: 15px;
+    background: linear-gradient(145deg, #17243a, #0b1322);
+    border: 1px solid #42516a;
+    border-radius: 24px;
+    box-shadow: 0 20px 70px #0008, 0 0 35px #e5263b22;
+}
+
+svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.draw {
+    fill: none;
+    stroke: #f6f6f6;
+    stroke-width: 3.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+}
+
+.fill {
+    opacity: 0;
+    transition: opacity 1.5s ease;
+}
+
+.art-card.colored .fill {
+    opacity: 1;
+}
+
+.outline {
+    stroke-width: 4;
+}
+
+.web {
+    stroke-width: 2;
+}
+
+button {
+    border: none;
+    border-radius: 50px;
+    padding: 14px 27px;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.15);
+}
+
+.start {
+    color: white;
+    background: #e9263b;
+    box-shadow: 0 5px 25px #e9263b55;
+}
+
+.secondary {
+    color: #dce8ff;
+    background: #25354d;
+    border: 1px solid #536781;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.progress-area {
+    max-width: 430px;
+    margin: 25px auto 0;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #a9b9d0;
+    margin-bottom: 9px;
+    letter-spacing: 1px;
+}
+
+.progress {
+    height: 5px;
+    background: #34435a;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #e9273c, #ff6473);
+    border-radius: 10px;
+    transition: width .3s;
+}
+
+.footer {
+    color: #74869e;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 35px;
+}
+
+@media(max-width:500px) {
+    .container { padding: 25px 12px; }
+    .art-card { padding: 8px; }
+    button { padding: 13px 19px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<main class="container">
+
+    <div class="top-label">THE AMAZING SUPERHERO EXPERIENCE</div>
+
+    <h1>SPIDER-MAN</h1>
+
+    <p class="subtitle">WATCH THE ART COME TO LIFE</p>
+
+    <div class="art-card" id="artCard">
+
+    <svg viewBox="0 0 500 600"
+         xmlns="http://www.w3.org/2000/svg">
+
+    <defs>
+        <linearGradient id="red" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ff4758"/>
+            <stop offset="100%" stop-color="#a90020"/>
+        </linearGradient>
+
+        <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#3988ee"/>
+            <stop offset="100%" stop-color="#102b76"/>
+        </linearGradient>
+    </defs>
+
+    <!-- COLOURED SUIT -->
+
+    <g class="fill">
+        <!-- Head -->
+        <path fill="url(#red)"
+        d="M250 28
+        C168 28 112 82 111 162
+        C110 236 168 293 250 314
+        C332 293 390 236 389 162
+        C388 82 332 28 250 28Z"/>
+
+        <!-- Neck -->
+        <path fill="#a91c31"
+        d="M208 277 L292 277 L306 335 L194 335Z"/>
+
+        <!-- Main body -->
+        <path fill="url(#blue)"
+        d="M194 312
+        L145 330 L91 377
+        L45 530 L139 545
+        L175 428 L185 575
+        L315 575 L325 428
+        L361 545 L455 530
+        L409 377 L355 330
+        L306 312Z"/>
+
+        <!-- Red shoulders -->
+        <path fill="url(#red)"
+        d="M194 312 L145 330 L91 377
+        L150 411 L209 347Z"/>
+
+        <path fill="url(#red)"
+        d="M306 312 L355 330 L409 377
+        L350 411 L291 347Z"/>
+
+        <!-- Chest spider -->
+        <g fill="#151b27">
+            <ellipse cx="250" cy="389" rx="13" ry="23"/>
+            <path d="M239 380 L218 365 L215 351 L225 367
+            L245 377 L250 361 L255 377 L275 367
+            L285 351 L282 365 L261 380Z"/>
+            <path d="M239 393 L217 405 L205 402
+            L226 412 L247 401 L250 423
+            L253 401 L274 412 L295 402
+            L283 405 L261 393Z"/>
+        </g>
+    </g>
+
+    <!-- HEAD OUTLINE -->
+
+    <path class="draw outline"
+    d="M250 28
+    C168 28 112 82 111 162
+    C110 236 168 293 250 314
+    C332 293 390 236 389 162
+    C388 82 332 28 250 28Z"/>
+
+    <!-- BODY OUTLINE -->
+
+    <path class="draw outline"
+    d="M194 312 L145 330 L91 377
+    L45 530 L139 545
+    L175 428 L185 575
+    L315 575 L325 428
+    L361 545 L455 530
+    L409 377 L355 330
+    L306 312"/>
+
+    <path class="draw"
+    d="M194 312 L194 277 M306 312 L306 277"/>
+
+    <!-- HEAD WEB PATTERN -->
+
+    <g class="draw web">
+        <path d="M250 30 L250 310"/>
+        <path d="M113 145 L387 145"/>
+        <path d="M125 205 Q250 230 375 205"/>
+        <path d="M155 88 Q250 115 345 88"/>
+        <path d="M155 250 Q250 280 345 250"/>
+
+        <path d="M250 145 L175 65"/>
+        <path d="M250 145 L325 65"/>
+        <path d="M250 145 L120 110"/>
+        <path d="M250 145 L380 110"/>
+        <path d="M250 205 L125 205"/>
+        <path d="M250 205 L375 205"/>
+        <path d="M250 205 L160 280"/>
+        <path d="M250 205 L340 280"/>
+    </g>
+
+    <!-- EYES -->
+
+    <g class="fill">
+        <path fill="white"
+        d="M143 156 Q183 111 224 151
+        L195 215 Q158 211 143 156Z"/>
+
+        <path fill="white"
+        d="M276 151 Q317 111 357 156
+        Q342 211 305 215Z"/>
+    </g>
+
+    <g class="draw">
+        <path d="M143 156 Q183 111 224 151 L195 215 Q158 211 143 156Z"/>
+        <path d="M276 151 Q317 111 357 156 Q342 211 305 215Z"/>
+    </g>
+
+    <!-- BODY WEB DETAILS -->
+
+    <g class="draw web">
+        <path d="M250 340 L250 570"/>
+        <path d="M145 355 L355 355"/>
+        <path d="M115 405 Q250 440 385 405"/>
+        <path d="M160 460 Q250 490 340 460"/>
+        <path d="M175 510 L325 510"/>
+        <path d="M145 355 L185 575"/>
+        <path d="M355 355 L315 575"/>
+        <path d="M194 312 L250 350 L306 312"/>
+        <path d="M145 330 L250 350 L355 330"/>
+        <path d="M91 377 L145 405 L175 428"/>
+        <path d="M409 377 L355 405 L325 428"/>
+    </g>
+
+    <!-- SPIDER SYMBOL OUTLINE -->
+
+    <g class="draw">
+        <path d="M250 366
+        C231 366 230 397 250 414
+        C270 397 269 366 250 366Z"/>
+
+        <path d="M240 375 L222 359 L214 344
+        M260 375 L278 359 L286 344
+        M235 391 L212 391 L195 405
+        M265 391 L288 391 L305 405
+        M243 405 L232 425 L220 435
+        M257 405 L268 425 L280 435"/>
+    </g>
+
+    </svg>
+
+    </div>
+
+    <div class="controls">
+        <button class="start" id="startBtn" onclick="startDrawing()">
+            ▶ START DRAWING
+        </button>
+
+        <button class="secondary" onclick="togglePause()" id="pauseBtn">
+            ❚❚ PAUSE
+        </button>
+
+        <button class="secondary" onclick="resetDrawing()">
+            ↻ REPLAY
+        </button>
+    </div>
+
+    <div class="progress-area">
+        <div class="progress-info">
+            <span id="status">READY TO DRAW</span>
+            <span id="percent">0%</span>
+        </div>
+        <div class="progress">
+            <div class="progress-bar" id="bar"></div>
+        </div>
+    </div>
+
+    <div class="footer">
+        GREAT POWER COMES WITH GREAT RESPONSIBILITY
+    </div>
+
+</main>
+
+<script>
+const card = document.getElementById("artCard");
+const paths = document.querySelectorAll(".draw");
+
+let totalDuration = 0;
+let animationTimer;
+let progressTimer;
+let paused = false;
+let started = false;
+let startTime = 0;
+let elapsed = 0;
+
+const speed = 0.55;
+
+function prepareDrawing() {
+    let delay = 0;
+
+    paths.forEach((path) => {
+        let length = path.getTotalLength();
+
+        path.style.strokeDasharray = length;
+        path.style.strokeDashoffset = length;
+
+        let duration = Math.max(0.65, length / 180);
+
+        path.style.animation = "none";
+        path.dataset.delay = delay;
+        path.dataset.duration = duration;
+
+        delay += speed;
+    });
+
+    totalDuration = delay + 1.5;
+}
+
+function startDrawing() {
+    clearInterval(progressTimer);
+
+    resetStyles();
+
+    card.classList.remove("colored");
+    paused = false;
+    started = true;
+    elapsed = 0;
+
+    document.getElementById("pauseBtn").innerText = "❚❚ PAUSE";
+    document.getElementById("status").innerText = "DRAWING IN PROGRESS...";
+    document.getElementById("startBtn").innerText = "▶ RESTART";
+
+    prepareDrawing();
+
+    paths.forEach((path) => {
+        let length = path.getTotalLength();
+        let delay = Number(path.dataset.delay);
+        let duration = Number(path.dataset.duration);
+
+        path.style.animation =
+            `drawLine ${duration}s ease ${delay * speed}s forwards`;
+
+    });
+
+    const style = document.createElement("style");
+    style.id = "dynamicAnimation";
+    style.innerHTML = `
+    @keyframes drawLine {
+        from { stroke-dashoffset: var(--line-length); }
+        to { stroke-dashoffset: 0; }
+    }`;
+    document.getElementById("dynamicAnimation")?.remove();
+    document.head.appendChild(style);
+
+    paths.forEach(path => {
+        path.style.setProperty(
+            "--line-length",
+            path.getTotalLength()
+        );
+    });
+
+    let duration = totalDuration * speed;
+
+    startTime = Date.now();
+
+    progressTimer = setInterval(() => {
+        if (paused) return;
+
+        elapsed = (Date.now() - startTime) / 1000;
+
+        let percent = Math.min(100, elapsed / duration * 100);
+
+        document.getElementById("bar").style.width = percent + "%";
+        document.getElementById("percent").innerText =
+            Math.round(percent) + "%";
+
+        if (percent >= 100) {
+            clearInterval(progressTimer);
+            card.classList.add("colored");
+            document.getElementById("status").innerText =
+                "SPIDER-MAN COMPLETE!";
+        }
+    }, 100);
+}
+
+function resetStyles() {
+    paths.forEach(path => {
+        path.style.animation = "none";
+        path.style.strokeDashoffset = path.getTotalLength();
+    });
+}
+
+function resetDrawing() {
+    clearInterval(progressTimer);
+    card.classList.remove("colored");
+    resetStyles();
+
+    paused = false;
+    started = false;
+    elapsed = 0;
+
+    document.getElementById("bar").style.width = "0%";
+    document.getElementById("percent").innerText = "0%";
+    document.getElementById("status").innerText = "READY TO DRAW";
+    document.getElementById("startBtn").innerText = "▶ START DRAWING";
+    document.getElementById("pauseBtn").innerText = "❚❚ PAUSE";
+}
+
+function togglePause() {
+    if (!started) return;
+
+    paused = !paused;
+
+    paths.forEach(path => {
+        path.style.animationPlayState =
+            paused ? "paused" : "running";
+    });
+
+    if (paused) {
+        document.getElementById("pauseBtn").innerText = "▶ RESUME";
+        document.getElementById("status").innerText = "PAUSED";
+        clearInterval(progressTimer);
+    } else {
+        document.getElementById("pauseBtn").innerText = "❚❚ PAUSE";
+        document.getElementById("status").innerText = "DRAWING IN PROGRESS...";
+        startTime = Date.now() - elapsed * 1000;
+
+        progressTimer = setInterval(() => {
+            if (paused) return;
+
+            elapsed = (Date.now() - startTime) / 1000;
+            let duration = totalDuration * speed;
+            let percent = Math.min(100, elapsed / duration * 100);
+
+            document.getElementById("bar").style.width = percent + "%";
+            document.getElementById("percent").innerText =
+                Math.round(percent) + "%";
+
+            if (percent >= 100) {
+                clearInterval(progressTimer);
+                card.classList.add("colored");
+                document.getElementById("status").innerText =
+                    "SPIDER-MAN COMPLETE!";
+            }
+        }, 100);
+    }
+}
+
+prepareDrawing();
+</script>
+
+</body>
+</html>
