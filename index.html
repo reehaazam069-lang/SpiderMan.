@@ -3,156 +3,166 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Spider-Man Drawing 💙</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spider-Man Drawing</title>
 
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-    background: #030b25;
-    color: white;
-    font-family: 'Trebuchet MS', sans-serif;
-    overflow: hidden;
+  background: #030b27;
+  color: white;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
 }
 
-.scene {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    position: relative;
-    background: radial-gradient(ellipse, #102d64, #030b25 75%);
+.page {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  background: radial-gradient(circle, #183c78, #030b27 75%);
 }
 
 #stars {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
 
 .star {
-    position: absolute;
-    color: #fff4c2;
-    animation: sparkle 2s infinite alternate;
+  position: absolute;
+  color: #fff1b9;
+  animation: sparkle 2s infinite alternate;
 }
 
 @keyframes sparkle {
-    from { opacity: .2; transform: scale(.7); }
-    to { opacity: 1; transform: scale(1.3); }
+  from { opacity: .2; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1.3); }
 }
 
 h1 {
-    z-index: 2;
-    margin-top: 30px;
-    font-size: clamp(38px, 8vw, 75px);
-    letter-spacing: 5px;
-    color: white;
-    text-shadow: 0 0 12px #ff315d, 0 0 30px #267bff;
+  z-index: 2;
+  margin-top: 25px;
+  font-size: clamp(38px, 8vw, 75px);
+  letter-spacing: 5px;
+  text-shadow: 0 0 15px #ff315d, 0 0 30px #438cff;
 }
 
 .subtitle {
-    z-index: 2;
-    color: #c4d9ff;
-    letter-spacing: 3px;
-    margin-top: 8px;
-    font-size: 13px;
+  z-index: 2;
+  margin: 8px 0 20px;
+  color: #d7e7ff;
+  letter-spacing: 3px;
+  font-size: 13px;
 }
 
-.drawing {
-    position: relative;
-    z-index: 2;
-    width: min(90vw, 390px);
-    margin-top: 15px;
+.canvas {
+  position: relative;
+  z-index: 2;
+  width: min(90%, 460px);
+  height: 490px;
+  background: #ffffff;
+  border: 5px solid #b8d9ff;
+  border-radius: 18px;
+  box-shadow: 0 0 25px #398bff, 0 0 55px #174caa;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 svg {
-    width: 100%;
-    overflow: visible;
+  width: 95%;
+  height: 95%;
 }
 
-.draw {
-    fill: none;
-    stroke: #ffffff;
-    stroke-width: 2.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-dasharray: 1000;
-    stroke-dashoffset: 1000;
-    animation: draw 55s linear forwards;
+.line {
+  fill: none;
+  stroke: #151515;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1500;
+  stroke-dashoffset: 1500;
+  animation: draw 55s linear forwards;
 }
 
 @keyframes draw {
-    to { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: 0; }
 }
 
 .red {
-    fill: #ed294c;
-    opacity: 0;
-    animation: colour 4s forwards;
-    animation-delay: 48s;
+  fill: #ed2948;
+  opacity: 0;
+  animation: fillColor 3s forwards;
+  animation-delay: 51s;
 }
 
 .blue {
-    fill: #0756bd;
-    opacity: 0;
-    animation: colour 4s forwards;
-    animation-delay: 48s;
+  fill: #0755bd;
+  opacity: 0;
+  animation: fillColor 3s forwards;
+  animation-delay: 51s;
 }
 
 .white {
-    fill: white;
-    opacity: 0;
-    animation: colour 3s forwards;
-    animation-delay: 50s;
+  fill: white;
+  opacity: 0;
+  animation: fillColor 2s forwards;
+  animation-delay: 52s;
 }
 
-@keyframes colour {
-    to { opacity: 1; }
+@keyframes fillColor {
+  to { opacity: 1; }
 }
 
-.message {
-    position: absolute;
-    bottom: 30px;
-    z-index: 2;
-    text-align: center;
-    color: #d9e8ff;
-    font-size: 14px;
-    letter-spacing: 2px;
+.footer {
+  z-index: 2;
+  margin: 20px;
+  color: #d9e8ff;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+@media(max-height:750px) {
+  .canvas { height: 400px; }
+  h1 { margin-top: 12px; }
+  .subtitle { margin-bottom: 12px; }
 }
 </style>
 </head>
 
 <body>
-
-<div class="scene">
+<div class="page">
 
 <div id="stars"></div>
 
 <h1>SPIDER-MAN</h1>
-<p class="subtitle">A LITTLE HERO IS BEING DRAWN ✨</p>
+<p class="subtitle">✨ WATCH THE MAGIC HAPPEN ✨</p>
 
-<div class="drawing">
+<div class="canvas">
 
 <svg viewBox="0 0 300 390"
      xmlns="http://www.w3.org/2000/svg">
 
 <!-- Hanging web -->
-<path class="draw" d="M150 0 L150 45"/>
+<path class="line" d="M150 0 L150 35"/>
 
-<!-- Head colour -->
+<!-- Head -->
 <ellipse class="red" cx="150" cy="75" rx="48" ry="43"/>
 
-<!-- Head outline -->
-<path class="draw"
-d="M102 75
-C102 45 120 30 150 30
+<path class="line"
+d="M102 75 C102 45 120 30 150 30
 C180 30 198 45 198 75
 C198 101 178 118 150 118
 C122 118 102 101 102 75 Z"/>
 
-<!-- Face web lines -->
-<path class="draw"
+<!-- Head web -->
+<path class="line"
 d="M150 32 L150 117
 M105 75 L195 75
 M120 42 L180 108
@@ -162,33 +172,32 @@ M115 94 Q150 80 185 94"/>
 
 <!-- Eyes -->
 <path class="white"
-d="M115 69 Q132 52 143 75 Q132 96 115 69 Z"/>
-<path class="white"
-d="M157 75 Q168 52 185 69 Q168 96 157 75 Z"/>
+d="M115 69 Q132 52 143 75 Q132 96 115 69 Z
+M157 75 Q168 52 185 69 Q168 96 157 75 Z"/>
 
-<path class="draw"
+<path class="line"
 d="M115 69 Q132 52 143 75 Q132 96 115 69 Z
 M157 75 Q168 52 185 69 Q168 96 157 75 Z"/>
 
 <!-- Neck -->
-<path class="draw" d="M137 116 L137 132 L163 132 L163 116"/>
+<path class="line"
+d="M137 116 L137 132 L163 132 L163 116"/>
 
-<!-- Body colours -->
+<!-- Body -->
 <path class="red"
-d="M112 132 Q150 115 188 132 L198 228
-Q150 253 102 228 Z"/>
+d="M112 132 Q150 115 188 132
+L198 228 Q150 253 102 228 Z"/>
 
 <path class="blue"
 d="M112 132 L98 218 L117 233 L135 137 Z
 M188 132 L202 218 L183 233 L165 137 Z"/>
 
-<!-- Body outline -->
-<path class="draw"
+<path class="line"
 d="M112 132 Q150 115 188 132
 L198 228 Q150 253 102 228 Z"/>
 
 <!-- Spider logo -->
-<path class="draw"
+<path class="line"
 d="M150 158 L143 174 L130 170
 L139 183 L130 197 L150 190
 L170 197 L161 183 L170 170
@@ -197,76 +206,62 @@ L157 174 Z"/>
 <!-- Arms -->
 <path class="red"
 d="M112 137 Q85 139 72 181 L58 204
-L75 214 Q105 190 127 151 Z"/>
-<path class="red"
-d="M188 137 Q215 139 228 181 L242 204
+L75 214 Q105 190 127 151 Z
+M188 137 Q215 139 228 181 L242 204
 L225 214 Q195 190 173 151 Z"/>
 
-<path class="draw"
+<path class="line"
 d="M112 137 Q85 139 72 181 L58 204
 M188 137 Q215 139 228 181 L242 204"/>
 
 <!-- Gloves -->
-<path class="blue" d="M58 204 Q42 207 49 225 Q65 239 75 214 Z"/>
-<path class="blue" d="M242 204 Q258 207 251 225 Q235 239 225 214 Z"/>
+<path class="blue"
+d="M58 204 Q42 207 49 225 Q65 239 75 214 Z
+M242 204 Q258 207 251 225 Q235 239 225 214 Z"/>
 
-<path class="draw"
+<path class="line"
 d="M58 204 Q42 207 49 225 Q65 239 75 214 Z
 M242 204 Q258 207 251 225 Q235 239 225 214 Z"/>
 
 <!-- Legs -->
 <path class="blue"
-d="M116 230 L106 293 L91 330 L119 338
-L146 253 Z
-M184 230 L194 293 L209 330 L181 338
-L154 253 Z"/>
+d="M116 230 L106 293 L91 330 L119 338 L146 253 Z
+M184 230 L194 293 L209 330 L181 338 L154 253 Z"/>
 
-<path class="draw"
+<path class="line"
 d="M116 230 L106 293 L91 330
 M184 230 L194 293 L209 330"/>
 
 <!-- Boots -->
 <path class="red"
-d="M91 330 Q76 341 81 356 L121 356
-L119 338 Z
-M209 330 Q224 341 219 356 L179 356
-L181 338 Z"/>
+d="M91 330 Q76 341 81 356 L121 356 L119 338 Z
+M209 330 Q224 341 219 356 L179 356 L181 338 Z"/>
 
-<path class="draw"
-d="M91 330 Q76 341 81 356 L121 356
-L119 338 Z
-M209 330 Q224 341 219 356 L179 356
-L181 338 Z"/>
-
-<!-- Web details -->
-<path class="draw"
-d="M58 204 L75 214
-M242 204 L225 214
-M150 132 L150 228
-M110 180 L190 180"/>
+<path class="line"
+d="M91 330 Q76 341 81 356 L121 356 L119 338 Z
+M209 330 Q224 341 219 356 L179 356 L181 338 Z"/>
 
 </svg>
-
 </div>
 
-<div class="message">
+<p class="footer">
 ✦ YOUR FRIENDLY NEIGHBORHOOD SPIDER-MAN ✦
-</div>
+</p>
 
 </div>
 
 <script>
 const stars = document.getElementById("stars");
 
-for(let i = 0; i < 90; i++) {
-    let s = document.createElement("span");
-    s.className = "star";
-    s.innerHTML = Math.random() > .5 ? "✦" : "✧";
-    s.style.left = Math.random()*100 + "%";
-    s.style.top = Math.random()*100 + "%";
-    s.style.fontSize = (8+Math.random()*15)+"px";
-    s.style.animationDelay = Math.random()*3+"s";
-    stars.appendChild(s);
+for(let i=0; i<85; i++) {
+  const star = document.createElement("span");
+  star.className = "star";
+  star.textContent = Math.random() > .5 ? "✦" : "✧";
+  star.style.left = Math.random()*100 + "%";
+  star.style.top = Math.random()*100 + "%";
+  star.style.fontSize = (9+Math.random()*15)+"px";
+  star.style.animationDelay = Math.random()*3+"s";
+  stars.appendChild(star);
 }
 </script>
 
