@@ -437,7 +437,14 @@ for(let i=0;i<85;i++){
 const button=document.getElementById("startButton");
 const status=document.getElementById("status");
 const outlineGroup=document.getElementById("outlines");
-const paths=Array.from(document.querySelectorAll("#outlines path"));
+
+/* IMPORTANT: Do not animate the hidden clipPath definition */
+const paths=Array.from(
+  document.querySelectorAll(
+    "#outlines > path, #outlines > g > path"
+  )
+);
+
 const fills=document.getElementById("fills");
 
 let timers=[];
@@ -475,7 +482,7 @@ button.addEventListener("click",()=>{
   button.textContent="⏳ DRAWING...";
   status.textContent="GET READY... ✨";
 
-  /* FIRST 1 SECOND BLANK */
+  /* FIRST 1 SECOND COMPLETELY BLANK */
 
   timers.push(setTimeout(()=>{
 
